@@ -36,6 +36,7 @@ public sealed class RoutePlanner
     private readonly LruCache<(int, int, RouteAlgorithm), PathResult> _routeCache;
     private readonly Trie<Location> _nameIndex = new();
     private readonly KdTree<Location> _depotIndex;
+    private readonly KdTree<Location> _locationIndex;
 
     /// <summary>Creates a planner for a map.</summary>
     /// <param name="map">The city.</param>
@@ -46,6 +47,7 @@ public sealed class RoutePlanner
         _routeCache = new LruCache<(int, int, RouteAlgorithm), PathResult>(cacheCapacity);
         foreach (Location l in map.Locations) _nameIndex.Insert(l.Name, l);
         _depotIndex = new KdTree<Location>(map.Depots.Select(d => (d.X, d.Y, d)));
+        _locationIndex = new KdTree<Location>(map.Locations.Select(l => (l.X, l.Y, l)));
     }
 
     /// <summary>The map being planned over.</summary>
@@ -131,6 +133,34 @@ public sealed class RoutePlanner
         var result = _depotIndex.KNearest(x, y, k);
         nodesVisited = _depotIndex.LastVisited;
         return result;
+    }
+
+    /// <summary>
+    /// Nearest depots to a latitude/longitude: the k-d tree (on projected km) shortlists 2k candidates,
+    /// which are then re-ranked by exact great-circle distance.
+    /// </summary>
+    /// <param name="latitude">Degrees north.</param>
+    /// <param name="longitude">Degrees east.</param>
+    /// <param name="k">How many depots.</param>
+    /// <param name="nodesVisited">Tree nodes examined.</param>
+    public IReadOnlyList<(Location Depot, double Distance)> NearestDepotsGeo(double latitude, double longitude, int k, out int nodesVisited)
+    {
+        var (x, y) = Geo.Project(latitude, longitude);
+        var shortlist = _depotIndex.KNearest(x, y, 2 * k);
+        nodesVisited = _depotIndex.LastVisited;
+        return shortlist
+            .Select(c => (c.Item, Geo.HaversineKm(latitude, longitude, c.Item.Latitude ?? 0, c.Item.Longitude ?? 0)))
+            .OrderBy(c => c.Item2).Take(k).ToList();
+    }
+
+    /// <summary>The location closest to a latitude/longitude (k-d tree shortlist, re-ranked by haversine).</summary>
+    /// <param name="latitude">Degrees north.</param>
+    /// <param name="longitude">Degrees east.</param>
+    public Location NearestLocationGeo(double latitude, double longitude)
+    {
+        var (x, y) = Geo.Project(latitude, longitude);
+        return _locationIndex.KNearest(x, y, 3)
+            .MinBy(c => Geo.HaversineKm(latitude, longitude, c.Item.Latitude ?? 0, c.Item.Longitude ?? 0)).Item;
     }
 
     /// <summary>Cheapest set of roads that keeps every location connected (e.g. for snow-plough or fibre planning).</summary>

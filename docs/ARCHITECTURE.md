@@ -1,10 +1,16 @@
 # Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│ RouteForge.Cli   (Spectre.Console UI: menu, tables, charts) │
-│   Program.cs ─► Screens.cs ─► MapRenderer.cs                │
-└───────────────────────────┬─────────────────────────────────┘
+┌──────────────────────────────┐  ┌──────────────────────────────┐
+│ Browser (wwwroot/app.js)     │  │ RouteForge.Cli               │
+│ Leaflet / Google / Apple map │  │ Spectre.Console terminal UI  │
+└──────────────┬───────────────┘  └──────────────┬───────────────┘
+               │ JSON over HTTP                  │
+┌──────────────▼───────────────┐                 │
+│ RouteForge.Web (ASP.NET Core)│                 │
+│ Api.cs · PlannerService.cs   │                 │
+└──────────────┬───────────────┘                 │
+               └──────────────┬──────────────────┘
                             │ uses
 ┌───────────────────────────▼─────────────────────────────────┐
 │ RouteForge.Core  (pure library, no UI, no external packages)│
@@ -40,6 +46,12 @@
 **6. Reproducibility.** `CityMap.Generate(seed)` is deterministic. Road lengths are at least the straight-line distance, so the A\* heuristic stays admissible. Leftover islands are bridged by their closest pair, so the city is always connected.
 
 **7. The CLI has two modes.** The interactive menu is for people. `--demo` is for scripts, CI and grading. Demo mode also switches on automatically when stdin is redirected, and it fixes the output width at 120 columns when stdout is piped, so `--demo > output.txt` produces a readable file.
+
+**8. The web layer is thin.** `Api.cs` validates input, calls `RoutePlanner` and the algorithm classes, and returns DTO records. It does no algorithmic work itself. `PlannerService` is a singleton that builds the Pakistan map once. The LRU route cache isn't thread-safe, so cached lookups go through a lock, while the other endpoints only read shared immutable data. An endpoint filter turns `KeyNotFoundException`/`ArgumentException` into HTTP 400.
+
+**9. Map engines are pluggable in the browser.** `app.js` keeps an engine-neutral "overlay" (lines and markers given as city ids or lat/lon) and has two renderers: Leaflet (used for all free tile providers, plus Google through GoogleMutant) and Apple MapKit JS. Switching provider redraws the same overlay, so every tab works on every map.
+
+**10. Real geography.** For geographic locations `Location.DistanceTo` uses the haversine great-circle distance, which gives the A\* heuristic. The k-d tree works on an equirectangular projection (planar km around 30° N): it shortlists 2k candidates, which are then re-ranked by exact haversine. A test checks this against a brute-force scan.
 
 ## Extending
 

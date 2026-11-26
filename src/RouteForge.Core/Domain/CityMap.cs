@@ -12,17 +12,71 @@ public enum LocationKind
     Depot,
 }
 
-/// <summary>A point on the map. Coordinates are in kilometres on a flat plane.</summary>
+/// <summary>
+/// A point on the map. <see cref="X"/>/<see cref="Y"/> are planar kilometres (used by the k-d tree);
+/// real-world locations also carry <see cref="Latitude"/>/<see cref="Longitude"/>.
+/// </summary>
 /// <param name="Id">Vertex id in the road graph.</param>
 /// <param name="Name">Unique display name.</param>
 /// <param name="X">East–west position (km).</param>
 /// <param name="Y">North–south position (km).</param>
 /// <param name="Kind">Role of the location.</param>
-public sealed record Location(int Id, string Name, double X, double Y, LocationKind Kind = LocationKind.Stop)
+/// <param name="Latitude">Degrees north, for real-world maps.</param>
+/// <param name="Longitude">Degrees east, for real-world maps.</param>
+/// <param name="Region">Province / territory, for real-world maps.</param>
+public sealed record Location(int Id, string Name, double X, double Y, LocationKind Kind = LocationKind.Stop,
+    double? Latitude = null, double? Longitude = null, string? Region = null)
 {
-    /// <summary>Straight-line (Euclidean) distance to another location in km.</summary>
+    /// <summary>True when the location has real geographic coordinates.</summary>
+    public bool IsGeographic => Latitude.HasValue && Longitude.HasValue;
+
+    /// <summary>
+    /// Straight-line distance in km: great-circle (haversine) for geographic locations, Euclidean otherwise.
+    /// Either way it is a lower bound on road distance, so it is a valid A* heuristic.
+    /// </summary>
     /// <param name="other">The other location.</param>
-    public double DistanceTo(Location other) => Math.Sqrt((X - other.X) * (X - other.X) + (Y - other.Y) * (Y - other.Y));
+    public double DistanceTo(Location other) => IsGeographic && other.IsGeographic
+        ? Geo.HaversineKm(Latitude!.Value, Longitude!.Value, other.Latitude!.Value, other.Longitude!.Value)
+        : Math.Sqrt((X - other.X) * (X - other.X) + (Y - other.Y) * (Y - other.Y));
+}
+
+/// <summary>Geographic helpers.</summary>
+public static class Geo
+{
+    /// <summary>Mean Earth radius in km.</summary>
+    public const double EarthRadiusKm = 6371.0088;
+
+    /// <summary>Reference latitude for the planar projection (centre of Pakistan).</summary>
+    public const double ReferenceLatitude = 30.0;
+
+    /// <summary>
+    /// Great-circle distance via the haversine formula:
+    /// <c>2R·asin(√(sin²(Δφ/2) + cos φ₁ cos φ₂ sin²(Δλ/2)))</c>. Numerically stable for small distances.
+    /// </summary>
+    /// <param name="lat1">Latitude of the first point (degrees).</param>
+    /// <param name="lon1">Longitude of the first point (degrees).</param>
+    /// <param name="lat2">Latitude of the second point (degrees).</param>
+    /// <param name="lon2">Longitude of the second point (degrees).</param>
+    public static double HaversineKm(double lat1, double lon1, double lat2, double lon2)
+    {
+        double toRad = Math.PI / 180;
+        double dLat = (lat2 - lat1) * toRad, dLon = (lon2 - lon1) * toRad;
+        double a = Math.Sin(dLat / 2) * Math.Sin(dLat / 2)
+                 + Math.Cos(lat1 * toRad) * Math.Cos(lat2 * toRad) * Math.Sin(dLon / 2) * Math.Sin(dLon / 2);
+        return 2 * EarthRadiusKm * Math.Asin(Math.Min(1, Math.Sqrt(a)));
+    }
+
+    /// <summary>
+    /// Equirectangular projection to planar km around <see cref="ReferenceLatitude"/>. Accurate to a few percent
+    /// across Pakistan, which is enough for the k-d tree to shortlist candidates (results are then ranked by haversine).
+    /// </summary>
+    /// <param name="latitude">Degrees north.</param>
+    /// <param name="longitude">Degrees east.</param>
+    public static (double X, double Y) Project(double latitude, double longitude)
+    {
+        double kmPerDegree = EarthRadiusKm * Math.PI / 180;
+        return (longitude * kmPerDegree * Math.Cos(ReferenceLatitude * Math.PI / 180), latitude * kmPerDegree);
+    }
 }
 
 /// <summary>
@@ -33,11 +87,18 @@ public sealed class CityMap
 {
     private readonly Dictionary<string, Location> _byName = new(StringComparer.OrdinalIgnoreCase);
 
+    private readonly IReadOnlyDictionary<(int, int), string> _roadNames;
+
     /// <summary>Creates a map from locations and an undirected road graph over their ids.</summary>
     /// <param name="locations">Locations, where <c>locations[i].Id == i</c>.</param>
     /// <param name="roads">Undirected road graph with one vertex per location.</param>
-    public CityMap(IReadOnlyList<Location> locations, WeightedGraph roads)
+    /// <param name="roadNames">Optional names (e.g. "M-2") keyed by <c>(min id, max id)</c>.</param>
+    /// <param name="name">Display name of the map.</param>
+    public CityMap(IReadOnlyList<Location> locations, WeightedGraph roads,
+        IReadOnlyDictionary<(int, int), string>? roadNames = null, string name = "Generated city")
     {
+        _roadNames = roadNames ?? new Dictionary<(int, int), string>();
+        Name = name;
         if (roads.VertexCount != locations.Count) throw new ArgumentException("Graph and location count differ.");
         if (roads.IsDirected) throw new ArgumentException("Road graph must be undirected.", nameof(roads));
         for (int i = 0; i < locations.Count; i++)
@@ -48,6 +109,14 @@ public sealed class CityMap
         Locations = locations;
         Roads = roads;
     }
+
+    /// <summary>Display name of the map.</summary>
+    public string Name { get; }
+
+    /// <summary>The name of the road between two adjacent locations, or null if it has none.</summary>
+    /// <param name="a">One end.</param>
+    /// <param name="b">The other end.</param>
+    public string? RoadName(int a, int b) => _roadNames.TryGetValue((Math.Min(a, b), Math.Max(a, b)), out string? n) ? n : null;
 
     /// <summary>All locations, indexed by id.</summary>
     public IReadOnlyList<Location> Locations { get; }

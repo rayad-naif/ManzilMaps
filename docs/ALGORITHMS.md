@@ -32,6 +32,7 @@ Notation: **V** = vertices, **E** = edges, **n** = number of items, **W** = knap
 | Binary search (lower/upper bound) | `Algorithms/Sorting/Sorting.cs` | O(log n) | O(1) |
 | Levenshtein distance | `Algorithms/Strings/StringAlgorithms.cs` | O(L₁·L₂) | O(min(L₁, L₂)) |
 | KMP substring search | `Algorithms/Strings/StringAlgorithms.cs` | O(n + m) | O(m) |
+| Haversine distance | `Domain/CityMap.cs` (`Geo`) | O(1) | O(1) |
 | Bresenham line | `RouteForge.Cli/MapRenderer.cs` | O(max(Δx, Δy)) | O(1) |
 
 ---
@@ -183,6 +184,10 @@ The tests require the result to be within 25% of Held–Karp. In practice it usu
 The failure table `lps[i]` holds the length of the longest proper prefix of `pattern[0..i]` that is also a suffix. On a mismatch the matcher falls back to `lps[k−1]` instead of moving back in the text, so the search is O(n + m). Overlapping matches are reported. A test checks it against naive search.
 
 ---
+
+## Geography: haversine
+
+`d = 2R · asin(√(sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2)))`, with R = 6371 km. This is the shortest distance over the Earth's surface. A road can never beat it, so it is an **admissible A\* heuristic** on the Pakistan map. Every road in the dataset is forced to be at least 1.02× its great-circle length, and a test checks this.
 
 ## Visualisation: Bresenham's line algorithm
 Roads are drawn on a pixel canvas using only integer arithmetic. An error term tracks how far the drawn line has drifted from the ideal one, and each step moves along the major axis, plus the minor axis when the error says to. It sets one pixel per step and uses no floating point.
