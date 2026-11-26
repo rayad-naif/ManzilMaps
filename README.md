@@ -17,7 +17,9 @@ Every answer comes from an algorithm in this repository: priority queues, union-
 
 ## Quick start
 
-You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). It runs on Windows, macOS and Linux.
+You need **.NET 8 or newer** (8, 9, 10 or 11 all work) from https://dotnet.microsoft.com/download. It runs on Windows, macOS and Linux.
+
+The project automatically targets the .NET version of the SDK you have installed (see `Directory.Build.props`). To force a specific one, add `-p:ManzilTfm=net8.0` to any `dotnet` command.
 
 ```bash
 git clone https://github.com/rayad-naif/ManzilMaps.git ManzilMaps
