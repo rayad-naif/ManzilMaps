@@ -10,6 +10,8 @@ public enum LocationKind
     Stop,
     /// <summary>A warehouse that trucks start from.</summary>
     Depot,
+    /// <summary>A named place inside a city (mosque, fort, hospital, station…).</summary>
+    Landmark,
 }
 
 /// <summary>
@@ -24,8 +26,10 @@ public enum LocationKind
 /// <param name="Latitude">Degrees north, for real-world maps.</param>
 /// <param name="Longitude">Degrees east, for real-world maps.</param>
 /// <param name="Region">Province / territory, for real-world maps.</param>
+/// <param name="Category">For landmarks: what kind of place it is (e.g. "Mosque", "Hospital").</param>
+/// <param name="CityId">For landmarks: id of the city it belongs to.</param>
 public sealed record Location(int Id, string Name, double X, double Y, LocationKind Kind = LocationKind.Stop,
-    double? Latitude = null, double? Longitude = null, string? Region = null)
+    double? Latitude = null, double? Longitude = null, string? Region = null, string? Category = null, int? CityId = null)
 {
     /// <summary>True when the location has real geographic coordinates.</summary>
     public bool IsGeographic => Latitude.HasValue && Longitude.HasValue;

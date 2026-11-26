@@ -10,8 +10,21 @@ namespace ManzilMaps.Web;
 
 // ───────────────────────────── DTOs ─────────────────────────────
 
-/// <summary>A city as sent to the browser.</summary>
-public sealed record CityDto(int Id, string Name, double Lat, double Lon, string Region, bool Hub);
+/// <summary>A place (city or landmark) as sent to the browser.</summary>
+/// <param name="Id">Vertex id.</param>
+/// <param name="Name">Display name.</param>
+/// <param name="Lat">Latitude.</param>
+/// <param name="Lon">Longitude.</param>
+/// <param name="Region">Province / territory.</param>
+/// <param name="Hub">True for logistics hubs.</param>
+/// <param name="Kind">"hub", "city" or "landmark".</param>
+/// <param name="Category">Landmark category, e.g. "Mosque".</param>
+/// <param name="CityId">For landmarks: the city it belongs to.</param>
+public sealed record CityDto(int Id, string Name, double Lat, double Lon, string Region, bool Hub,
+    string Kind = "city", string? Category = null, int? CityId = null);
+/// <summary>One ranked alternative route.</summary>
+public sealed record AlternativeDto(int Rank, IReadOnlyList<int> Path, double Km, double ExtraKm, IReadOnlyList<string> Roads,
+    string Explanation, object? Divergence);
 /// <summary>A road segment.</summary>
 public sealed record RoadDto(int From, int To, double Km, string? Highway);
 /// <summary>One algorithm's run in a comparison.</summary>
@@ -79,10 +92,11 @@ public static class Api
         {
             name = s.Map.Name,
             cities = s.Map.Locations.Select(ToDto),
+            landmarkCount = s.Map.Locations.Count(l => l.Kind == LocationKind.Landmark),
             roads = s.Map.Roads.Edges().Select(e => new RoadDto(e.From, e.To, e.Weight, s.Map.RoadName(e.From, e.To))),
         });
 
-        api.MapGet("/route", (string from, string to, PlannerService s) =>
+        api.MapGet("/route", (string from, string to, int? k, PlannerService s) =>
         {
             Location a = s.Resolve(from), b = s.Resolve(to);
             var g = s.Map.Roads;
@@ -100,6 +114,11 @@ public static class Api
 
             PathResult best = s.CachedRoute(a, b, out long hits, out long misses);
             if (!best.Found) throw new InvalidOperationException($"No road connects {a.Name} and {b.Name}.");
+
+            var sw = Stopwatch.StartNew();
+            RouteComparison cmp = RouteComparer.Compare(s.Map, a, b, Math.Clamp(k ?? 5, 1, 8),
+                isMajor: l => l.Kind != LocationKind.Landmark);
+            double yenMs = sw.Elapsed.TotalMilliseconds;
             return new
             {
                 results,
@@ -107,6 +126,13 @@ public static class Api
                 legs = Legs(s, best.Path),
                 straightLineKm = a.DistanceTo(b),
                 cache = new { hits, misses },
+                alternatives = cmp.Options.Select(o => new AlternativeDto(o.Rank, o.Path.Select(l => l.Id).ToList(), o.Km, o.ExtraKm, o.Roads, o.Explanation,
+                    o.Divergence is null ? null : new
+                    {
+                        splitAt = o.Divergence.SplitAt.Id, rejoinAt = o.Divergence.RejoinAt.Id,
+                        thisKm = o.Divergence.ThisKm, shortestKm = o.Divergence.ShortestKm,
+                    })),
+                yen = new { candidates = cmp.CandidatesExamined, dijkstraRuns = cmp.DijkstraRuns, millis = yenMs },
             };
         });
 
@@ -165,15 +191,15 @@ public static class Api
 
         api.MapGet("/mst", (PlannerService s) =>
         {
-            var (k, kUs) = PlannerService.Time(() => MinimumSpanningTree.Kruskal(s.Map.Roads), repeat: 100);
-            var (p, pUs) = PlannerService.Time(() => MinimumSpanningTree.Prim(s.Map.Roads), repeat: 100);
+            var (k, kUs) = PlannerService.Time(() => MinimumSpanningTree.Kruskal(s.Highways.Roads), repeat: 100);
+            var (p, pUs) = PlannerService.Time(() => MinimumSpanningTree.Prim(s.Highways.Roads), repeat: 100);
             return new
             {
                 kruskal = new { totalKm = k.TotalWeight, edges = k.Edges.Count, micros = kUs },
                 prim = new { totalKm = p.TotalWeight, edges = p.Edges.Count, micros = pUs },
-                totalRoadKm = s.Map.Roads.Edges().Sum(e => e.Weight),
-                roadCount = s.Map.Roads.EdgeCount,
-                tree = k.Edges.Select(e => new RoadDto(e.From, e.To, e.Weight, s.Map.RoadName(e.From, e.To))),
+                totalRoadKm = s.Highways.Roads.Edges().Sum(e => e.Weight),
+                roadCount = s.Highways.Roads.EdgeCount,
+                tree = k.Edges.Select(e => new RoadDto(e.From, e.To, e.Weight, s.Highways.RoadName(e.From, e.To))),
             };
         });
 
@@ -215,7 +241,7 @@ public static class Api
 
         api.MapGet("/scc", (int? seed, double? ratio, PlannerService s) =>
         {
-            var oneWay = s.Map.BuildOneWayNetwork(seed ?? 7, Math.Clamp(ratio ?? 0.6, 0, 1));
+            var oneWay = s.Highways.BuildOneWayNetwork(seed ?? 7, Math.Clamp(ratio ?? 0.6, 0, 1));
             var sccs = DirectedGraphAnalysis.StronglyConnectedComponents(oneWay).OrderByDescending(c => c.Count).ToList();
             return new
             {
@@ -234,18 +260,19 @@ public static class Api
 
         api.MapGet("/matrix", (PlannerService s) =>
         {
-            var (dist, us) = PlannerService.Time(() => ShortestPath.FloydWarshall(s.Map.Roads, out _), repeat: 3);
-            var hubs = s.Map.Depots.ToList();
-            int n = s.Map.Locations.Count;
+            var (dist, us) = PlannerService.Time(() => ShortestPath.FloydWarshall(s.Highways.Roads, out _), repeat: 3);
+            var hubs = s.Highways.Depots.ToList();
+            int n = s.Highways.Locations.Count;
             double diameter = 0; int fa = 0, fb = 0;
             for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if (dist[i, j] > diameter) { diameter = dist[i, j]; fa = i; fb = j; }
             return new
             {
                 hubs = hubs.Select(ToDto),
+                // (Floyd–Warshall runs on the city-level highway graph.)
                 matrix = hubs.Select(a => hubs.Select(b => Math.Round(dist[a.Id, b.Id], 1))),
                 pairs = n * n,
                 millis = us / 1000,
-                diameter = new { km = diameter, from = s.Map.Locations[fa].Name, to = s.Map.Locations[fb].Name },
+                diameter = new { km = diameter, from = s.Highways.Locations[fa].Name, to = s.Highways.Locations[fb].Name },
             };
         });
 
@@ -288,7 +315,8 @@ public static class Api
     }
 
     private static CityDto ToDto(Location l) =>
-        new(l.Id, l.Name, l.Latitude ?? 0, l.Longitude ?? 0, l.Region ?? "", l.Kind == LocationKind.Depot);
+        new(l.Id, l.Name, l.Latitude ?? 0, l.Longitude ?? 0, l.Region ?? "", l.Kind == LocationKind.Depot,
+            l.Kind switch { LocationKind.Depot => "hub", LocationKind.Landmark => "landmark", _ => "city" }, l.Category, l.CityId);
 
     private static IReadOnlyList<LegDto> Legs(PlannerService s, IReadOnlyList<int> path)
     {

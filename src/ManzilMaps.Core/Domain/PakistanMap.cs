@@ -188,29 +188,97 @@ public static class PakistanMap
         new("Panjgur", "Khuzdar", "N-85 / M-8", null, 1.35),
     ];
 
-    /// <summary>Builds the Pakistan road network. Hubs (major logistics cities) are marked as depots.</summary>
-    public static CityMap Build()
+    /// <summary>A landmark record as stored in the embedded <c>pakistan-landmarks.json</c>.</summary>
+    /// <param name="City">Name of the city it belongs to (must match a city in this map).</param>
+    /// <param name="Name">Display name.</param>
+    /// <param name="Category">Kind of place.</param>
+    /// <param name="Lat">Latitude.</param>
+    /// <param name="Lon">Longitude.</param>
+    public sealed record LandmarkRecord(string City, string Name, string Category, double Lat, double Lon);
+
+    /// <summary>Name given to the short roads that connect landmarks inside a city.</summary>
+    public const string LocalRoad = "City road";
+
+    /// <summary>
+    /// Builds the Pakistan road network. Hubs (major logistics cities) are marked as depots.
+    /// City ids are always <c>0 .. cityCount-1</c>; landmarks, if included, follow them.
+    /// </summary>
+    /// <param name="includeLandmarks">Add the embedded landmarks as extra vertices connected by city roads.</param>
+    public static CityMap Build(bool includeLandmarks = true) =>
+        Build(includeLandmarks ? LoadEmbeddedLandmarks() : []);
+
+    /// <summary>Builds the network with the given landmarks.</summary>
+    /// <remarks>
+    /// Each landmark is linked to its city centre and to its two nearest landmarks in the same city, so routes
+    /// inside a city have real alternatives. City-road length is the great-circle distance × 1.3 (streets aren't
+    /// straight), with a 0.3 km minimum, which keeps every edge ≥ the A* heuristic.
+    /// </remarks>
+    /// <param name="landmarks">Landmarks to add.</param>
+    public static CityMap Build(IReadOnlyList<LandmarkRecord> landmarks)
     {
-        var locations = new List<Location>(Cities.Length);
+        var locations = new List<Location>(Cities.Length + landmarks.Count);
         for (int i = 0; i < Cities.Length; i++)
         {
             City c = Cities[i];
             var (x, y) = Geo.Project(c.Lat, c.Lon);
             locations.Add(new Location(i, c.Name, x, y, c.Hub ? LocationKind.Depot : LocationKind.Stop, c.Lat, c.Lon, c.Region));
         }
+        var cityIndex = locations.ToDictionary(l => l.Name, l => l.Id, StringComparer.OrdinalIgnoreCase);
 
-        var index = locations.ToDictionary(l => l.Name, l => l.Id);
+        var usedNames = new HashSet<string>(cityIndex.Keys, StringComparer.OrdinalIgnoreCase);
+        foreach (LandmarkRecord lm in landmarks)
+        {
+            if (!cityIndex.TryGetValue(lm.City, out int cityId)) throw new ArgumentException($"Landmark '{lm.Name}' refers to unknown city '{lm.City}'.");
+            Location city = locations[cityId];
+            // Make names unique and self-explanatory: "Railway Station" → "Railway Station, Multan".
+            string name = lm.Name.Contains(CityShortName(city.Name), StringComparison.OrdinalIgnoreCase) ? lm.Name : $"{lm.Name}, {CityShortName(city.Name)}";
+            if (!usedNames.Add(name)) continue; // duplicate entry — keep the first
+            var (x, y) = Geo.Project(lm.Lat, lm.Lon);
+            locations.Add(new Location(locations.Count, name, x, y, LocationKind.Landmark, lm.Lat, lm.Lon, city.Region, lm.Category, cityId));
+        }
+
         var graph = new WeightedGraph(locations.Count);
         var names = new Dictionary<(int, int), string>();
+        void Connect(int a, int b, double km, string road)
+        {
+            var key = (Math.Min(a, b), Math.Max(a, b));
+            if (a == b || names.ContainsKey(key)) return;
+            graph.AddEdge(a, b, km);
+            names[key] = road;
+        }
+
         foreach (Road r in Roads)
         {
-            int a = index[r.A], b = index[r.B];
+            int a = cityIndex[r.A], b = cityIndex[r.B];
             double crowFlies = locations[a].DistanceTo(locations[b]);
             // Never shorter than the great-circle distance: keeps the A* heuristic admissible.
-            double km = Math.Round(Math.Max(r.Km ?? crowFlies * r.Terrain, crowFlies * 1.02), 1);
-            graph.AddEdge(a, b, km);
-            names[(Math.Min(a, b), Math.Max(a, b))] = r.Highway;
+            Connect(a, b, Math.Round(Math.Max(r.Km ?? crowFlies * r.Terrain, crowFlies * 1.02), 1), r.Highway);
+        }
+
+        double CityRoadKm(Location a, Location b) => Math.Round(Math.Max(a.DistanceTo(b) * 1.3, 0.3), 2);
+        foreach (var group in locations.Where(l => l.Kind == LocationKind.Landmark).GroupBy(l => l.CityId!.Value))
+        {
+            var members = group.ToList();
+            Location centre = locations[group.Key];
+            foreach (Location lm in members)
+            {
+                Connect(lm.Id, centre.Id, CityRoadKm(lm, centre), LocalRoad);
+                foreach (Location near in members.Where(o => o.Id != lm.Id).OrderBy(o => o.DistanceTo(lm)).Take(2))
+                    Connect(lm.Id, near.Id, CityRoadKm(lm, near), LocalRoad);
+            }
         }
         return new CityMap(locations, graph, names, "Pakistan");
     }
+
+    /// <summary>Reads the landmark list compiled into this assembly (empty if none is embedded).</summary>
+    public static IReadOnlyList<LandmarkRecord> LoadEmbeddedLandmarks()
+    {
+        using Stream? stream = typeof(PakistanMap).Assembly.GetManifestResourceStream("ManzilMaps.Core.Data.pakistan-landmarks.json");
+        if (stream is null) return [];
+        return System.Text.Json.JsonSerializer.Deserialize<List<LandmarkRecord>>(stream,
+            new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? [];
+    }
+
+    /// <summary>"Mingora (Swat)" → "Mingora", "Hunza (Karimabad)" → "Hunza".</summary>
+    private static string CityShortName(string name) => name.Split(" (")[0].Replace(" Border", "");
 }

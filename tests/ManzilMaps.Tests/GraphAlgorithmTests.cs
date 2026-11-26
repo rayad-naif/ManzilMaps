@@ -193,3 +193,64 @@ public class GraphAlgorithmTests
                 Assert.Equal(reach[u][v] && reach[v][u], compOf[u] == compOf[v]);
     }
 }
+
+public class KShortestPathTests
+{
+    /// <summary>Every simple s→t path by exhaustive DFS, sorted by cost — the brute-force reference.</summary>
+    private static List<(List<int> Path, double Cost)> AllSimplePaths(WeightedGraph g, int s, int t)
+    {
+        var result = new List<(List<int>, double)>();
+        var onPath = new bool[g.VertexCount];
+        var path = new List<int> { s };
+        onPath[s] = true;
+        void Dfs(int u, double cost)
+        {
+            if (u == t) { result.Add((new List<int>(path), cost)); return; }
+            foreach (var e in g.Neighbors(u))
+            {
+                if (onPath[e.To]) continue;
+                onPath[e.To] = true; path.Add(e.To);
+                Dfs(e.To, cost + e.Weight);
+                path.RemoveAt(path.Count - 1); onPath[e.To] = false;
+            }
+        }
+        Dfs(s, 0);
+        return result.OrderBy(r => r.Item2).ToList();
+    }
+
+    [Theory]
+    [InlineData(1, false)] [InlineData(2, false)] [InlineData(3, true)] [InlineData(4, true)] [InlineData(5, false)]
+    public void Yen_MatchesBruteForceEnumeration(int seed, bool directed)
+    {
+        var rng = new Random(seed);
+        var g = new WeightedGraph(9, directed);
+        for (int i = 0; i < 20; i++)
+        {
+            int a = rng.Next(9), b = rng.Next(9);
+            if (a != b && !g.HasEdge(a, b)) g.AddEdge(a, b, rng.Next(1, 30));
+        }
+        var expected = AllSimplePaths(g, 0, 8);
+        var actual = KShortestPaths.Yen(g, 0, 8).Take(12).ToList();
+
+        Assert.Equal(Math.Min(12, expected.Count), actual.Count);
+        for (int i = 0; i < actual.Count; i++)
+        {
+            Assert.Equal(expected[i].Cost, actual[i].Cost, 9);                       // same cost sequence
+            Assert.Equal(actual[i].Path.Count, actual[i].Path.Distinct().Count());   // loop-free
+            Assert.Contains(expected, e => e.Path.SequenceEqual(actual[i].Path));   // a real path
+        }
+        Assert.Equal(actual.Count, actual.Select(p => string.Join(',', p.Path)).Distinct().Count()); // no duplicates
+    }
+
+    [Fact]
+    public void Yen_FirstPathIsDijkstra_AndStopsWhenExhausted()
+    {
+        var g = new WeightedGraph(4);
+        g.AddEdge(0, 1, 1); g.AddEdge(1, 3, 1); g.AddEdge(0, 2, 2); g.AddEdge(2, 3, 2);
+        var paths = KShortestPaths.Yen(g, 0, 3).ToList();
+        Assert.Equal(2, paths.Count);
+        Assert.Equal(new[] { 0, 1, 3 }, paths[0].Path);
+        Assert.Equal(new[] { 0, 2, 3 }, paths[1].Path);
+        Assert.Empty(KShortestPaths.Yen(new WeightedGraph(2), 0, 1));
+    }
+}

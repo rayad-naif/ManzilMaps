@@ -1,0 +1,2250 @@
+[
+ {
+  "city": "Karachi",
+  "name": "Mazar-e-Quaid",
+  "category": "Shrine",
+  "lat": 24.87528,
+  "lon": 67.04083,
+  "wikidata": "Q2571455"
+ },
+ {
+  "city": "Karachi",
+  "name": "University of Karachi",
+  "category": "University",
+  "lat": 24.94,
+  "lon": 67.12,
+  "wikidata": "Q1661751"
+ },
+ {
+  "city": "Karachi",
+  "name": "National Museum of Pakistan",
+  "category": "Museum",
+  "lat": 24.85261,
+  "lon": 67.01791,
+  "wikidata": "Q1967486"
+ },
+ {
+  "city": "Karachi",
+  "name": "Aga Khan University",
+  "category": "University",
+  "lat": 24.8928,
+  "lon": 67.0747,
+  "wikidata": "Q4690953"
+ },
+ {
+  "city": "Karachi",
+  "name": "Masjid e Tooba",
+  "category": "Mosque",
+  "lat": 24.86,
+  "lon": 67.01,
+  "wikidata": "Q2993402"
+ },
+ {
+  "city": "Karachi",
+  "name": "Port of Karachi",
+  "category": "Port",
+  "lat": 24.84,
+  "lon": 66.98,
+  "wikidata": "Q1842361"
+ },
+ {
+  "city": "Karachi",
+  "name": "Aga Khan University Hospital",
+  "category": "Hospital",
+  "lat": 24.8933,
+  "lon": 67.0744,
+  "wikidata": "Q4690948"
+ },
+ {
+  "city": "Karachi",
+  "name": "National Stadium",
+  "category": "Stadium",
+  "lat": 24.89611,
+  "lon": 67.08139,
+  "wikidata": "Q3007369"
+ },
+ {
+  "city": "Karachi",
+  "name": "Shri Swaminarayan Mandir",
+  "category": "Temple",
+  "lat": 24.85436,
+  "lon": 67.00797,
+  "wikidata": "Q2639803"
+ },
+ {
+  "city": "Karachi",
+  "name": "Karachi City Station",
+  "category": "Railway station",
+  "lat": 24.8482,
+  "lon": 67.0064,
+  "wikidata": "Q4373381"
+ },
+ {
+  "city": "Karachi",
+  "name": "Karachi Zoo",
+  "category": "Zoo",
+  "lat": 24.87623,
+  "lon": 67.0232,
+  "wikidata": "Q7569286"
+ },
+ {
+  "city": "Karachi",
+  "name": "Lucky One Mall",
+  "category": "Mall",
+  "lat": 24.93222,
+  "lon": 67.08722,
+  "wikidata": "Q28223646"
+ },
+ {
+  "city": "Karachi",
+  "name": "New Memon Masjid",
+  "category": "Mosque",
+  "lat": 24.85138,
+  "lon": 67.0001,
+  "wikidata": "Q85846777"
+ },
+ {
+  "city": "Karachi",
+  "name": "Peoples Football Stadium",
+  "category": "Stadium",
+  "lat": 24.85861,
+  "lon": 66.98833,
+  "wikidata": "Q7166062"
+ },
+ {
+  "city": "Karachi",
+  "name": "Quaid-e-Azam House",
+  "category": "Museum",
+  "lat": 24.84888,
+  "lon": 67.03415,
+  "wikidata": "Q7268481"
+ },
+ {
+  "city": "Hyderabad",
+  "name": "Hyderabad Airport",
+  "category": "Airport",
+  "lat": 25.31833,
+  "lon": 68.36667,
+  "wikidata": "Q3087136"
+ },
+ {
+  "city": "Hyderabad",
+  "name": "tomb of Mian Ghulam Kalhoro",
+  "category": "Shrine",
+  "lat": 25.41417,
+  "lon": 68.36306,
+  "wikidata": "Q18394709"
+ },
+ {
+  "city": "Hyderabad",
+  "name": "Pacco Qillo",
+  "category": "Fort",
+  "lat": 25.3844,
+  "lon": 68.3727,
+  "wikidata": "Q7121890"
+ },
+ {
+  "city": "Hyderabad",
+  "name": "Sindh Museum",
+  "category": "Museum",
+  "lat": 25.38496,
+  "lon": 68.33767,
+  "wikidata": "Q7522158"
+ },
+ {
+  "city": "Hyderabad",
+  "name": "Rani Bagh, Hyderabad",
+  "category": "Zoo",
+  "lat": 25.38223,
+  "lon": 68.34305,
+  "wikidata": "Q7292958"
+ },
+ {
+  "city": "Hyderabad",
+  "name": "Hyderabad Junction railway station",
+  "category": "Railway station",
+  "lat": 25.3819,
+  "lon": 68.3752,
+  "wikidata": "Q14638739"
+ },
+ {
+  "city": "Hyderabad",
+  "name": "Tombs of Talpur Mirs",
+  "category": "Tomb",
+  "lat": 25.4049,
+  "lon": 68.3657,
+  "wikidata": "Q7818706"
+ },
+ {
+  "city": "Hyderabad",
+  "name": "Aga Khan Maternal and Child Care Centre",
+  "category": "Hospital",
+  "lat": 25.41288,
+  "lon": 68.35419,
+  "wikidata": "Q4690936"
+ },
+ {
+  "city": "Thatta",
+  "name": "Shah Jahan Mosque",
+  "category": "Mosque",
+  "lat": 24.74722,
+  "lon": 67.92806,
+  "wikidata": "Q4022334"
+ },
+ {
+  "city": "Thatta",
+  "name": "Kalan Kot",
+  "category": "Fort",
+  "lat": 24.70797,
+  "lon": 67.8785,
+  "wikidata": "Q134174784"
+ },
+ {
+  "city": "Mirpur Khas",
+  "name": "Mirpur Khas railway station",
+  "category": "Railway station",
+  "lat": 25.5252,
+  "lon": 69.017,
+  "wikidata": "Q6874476"
+ },
+ {
+  "city": "Mirpur Khas",
+  "name": "St. Teresa's Hospital, Mirpurkhas",
+  "category": "Hospital",
+  "lat": 25.52709,
+  "lon": 69.00692,
+  "wikidata": "Q124420710"
+ },
+ {
+  "city": "Nawabshah",
+  "name": "Nawabshah Airport",
+  "category": "Airport",
+  "lat": 26.21944,
+  "lon": 68.39,
+  "wikidata": "Q2671978"
+ },
+ {
+  "city": "Nawabshah",
+  "name": "Quaid-e-Awam University of Engineering, Science and Technology",
+  "category": "University",
+  "lat": 26.2325,
+  "lon": 68.38389,
+  "wikidata": "Q7268472"
+ },
+ {
+  "city": "Nawabshah",
+  "name": "People's University of Medical & Health Sciences for Women",
+  "category": "University",
+  "lat": 26.24347,
+  "lon": 68.40408,
+  "wikidata": "Q19573661"
+ },
+ {
+  "city": "Nawabshah",
+  "name": "Nawabshah railway station",
+  "category": "Railway station",
+  "lat": 26.2488,
+  "lon": 68.4102,
+  "wikidata": "Q17281001"
+ },
+ {
+  "city": "Nawabshah",
+  "name": "Quaid-e-Azam Law College Nawabshah",
+  "category": "University",
+  "lat": 26.2513,
+  "lon": 68.4135,
+  "wikidata": "Q113468494"
+ },
+ {
+  "city": "Dadu",
+  "name": "Dadu railway station",
+  "category": "Railway station",
+  "lat": 26.7256,
+  "lon": 67.772,
+  "wikidata": "Q18387991"
+ },
+ {
+  "city": "Larkana",
+  "name": "Chandka Medical College",
+  "category": "University",
+  "lat": 27.5521,
+  "lon": 68.1983,
+  "wikidata": "Q5071114"
+ },
+ {
+  "city": "Larkana",
+  "name": "Larkana railway station",
+  "category": "Railway station",
+  "lat": 27.5486,
+  "lon": 68.2096,
+  "wikidata": "Q6489579"
+ },
+ {
+  "city": "Larkana",
+  "name": "Civil Hospital, Larkana",
+  "category": "Hospital",
+  "lat": 27.55432,
+  "lon": 68.20874,
+  "wikidata": "Q107241691"
+ },
+ {
+  "city": "Sukkur",
+  "name": "Sukkur Airport",
+  "category": "Airport",
+  "lat": 27.72194,
+  "lon": 68.79167,
+  "wikidata": "Q2985129"
+ },
+ {
+  "city": "Sukkur",
+  "name": "Sukkur Junction railway station",
+  "category": "Railway station",
+  "lat": 27.7006,
+  "lon": 68.8668,
+  "wikidata": "Q18536748"
+ },
+ {
+  "city": "Sukkur",
+  "name": "Manzilgah",
+  "category": "Mosque",
+  "lat": 27.6964,
+  "lon": 68.8783,
+  "wikidata": "Q16919291"
+ },
+ {
+  "city": "Sukkur",
+  "name": "Ghulam Muhammad Mahar Medical College Sukkur",
+  "category": "University",
+  "lat": 27.7051,
+  "lon": 68.8306,
+  "wikidata": "Q18357192"
+ },
+ {
+  "city": "Sukkur",
+  "name": "Kalka Cave Temple",
+  "category": "Temple",
+  "lat": 27.62606,
+  "lon": 68.93092,
+  "wikidata": "Q97353646"
+ },
+ {
+  "city": "Sukkur",
+  "name": "Lloyd Barrage Museum",
+  "category": "Museum",
+  "lat": 27.6733,
+  "lon": 68.8471,
+  "wikidata": "Q118874806"
+ },
+ {
+  "city": "Sukkur",
+  "name": "Begum Nusrat Bhutto Women University",
+  "category": "University",
+  "lat": 27.66389,
+  "lon": 68.92422,
+  "wikidata": "Q64876640"
+ },
+ {
+  "city": "Sukkur",
+  "name": "Lab-e-Mehran",
+  "category": "Park",
+  "lat": 27.68673,
+  "lon": 68.85162,
+  "wikidata": "Q6466625"
+ },
+ {
+  "city": "Jacobabad",
+  "name": "PAF Base Shahbaz",
+  "category": "Airport",
+  "lat": 28.28417,
+  "lon": 68.44971,
+  "wikidata": "Q3694521"
+ },
+ {
+  "city": "Jacobabad",
+  "name": "Jacobabad Junction Railway Station",
+  "category": "Railway station",
+  "lat": 28.2762,
+  "lon": 68.4328,
+  "wikidata": "Q6119611"
+ },
+ {
+  "city": "Rahim Yar Khan",
+  "name": "Shaikh Zayed International Airport",
+  "category": "Airport",
+  "lat": 28.38389,
+  "lon": 70.27972,
+  "wikidata": "Q3235708"
+ },
+ {
+  "city": "Rahim Yar Khan",
+  "name": "Rahim Yar Khan railway station",
+  "category": "Railway station",
+  "lat": 28.4233,
+  "lon": 70.3027,
+  "wikidata": "Q15900612"
+ },
+ {
+  "city": "Rahim Yar Khan",
+  "name": "Khwaja Fareed University of Engineering & Information Technology, Rahim Yar Khan",
+  "category": "University",
+  "lat": 28.3808,
+  "lon": 70.3745,
+  "wikidata": "Q18388023"
+ },
+ {
+  "city": "Bahawalpur",
+  "name": "Noor Mahal",
+  "category": "Palace",
+  "lat": 29.37944,
+  "lon": 71.66806,
+  "wikidata": "Q2512526"
+ },
+ {
+  "city": "Bahawalpur",
+  "name": "Bahawalpur International Airport",
+  "category": "Airport",
+  "lat": 29.34806,
+  "lon": 71.71778,
+  "wikidata": "Q2237440"
+ },
+ {
+  "city": "Bahawalpur",
+  "name": "Islamia University of Bahawalpur",
+  "category": "University",
+  "lat": 29.39806,
+  "lon": 71.69083,
+  "wikidata": "Q15055136"
+ },
+ {
+  "city": "Bahawalpur",
+  "name": "Bahawalpur Museum",
+  "category": "Museum",
+  "lat": 29.39,
+  "lon": 71.68556,
+  "wikidata": "Q4842507"
+ },
+ {
+  "city": "Bahawalpur",
+  "name": "Darbar Mahal",
+  "category": "Palace",
+  "lat": 29.39722,
+  "lon": 71.69972,
+  "wikidata": "Q46996855"
+ },
+ {
+  "city": "Bahawalpur",
+  "name": "Al-Sadiq Mosque",
+  "category": "Mosque",
+  "lat": 29.39583,
+  "lon": 71.67417,
+  "wikidata": "Q48733043"
+ },
+ {
+  "city": "Bahawalpur",
+  "name": "Quaid-e-Azam Medical College",
+  "category": "University",
+  "lat": 29.38861,
+  "lon": 71.67722,
+  "wikidata": "Q7268475"
+ },
+ {
+  "city": "Bahawalpur",
+  "name": "Bahawalpur Zoo",
+  "category": "Zoo",
+  "lat": 29.4025,
+  "lon": 71.68167,
+  "wikidata": "Q4842512"
+ },
+ {
+  "city": "Multan",
+  "name": "Multan International Airport",
+  "category": "Airport",
+  "lat": 30.20333,
+  "lon": 71.41917,
+  "wikidata": "Q31569"
+ },
+ {
+  "city": "Multan",
+  "name": "Tomb of Shah Rukn-e-Alam",
+  "category": "Shrine",
+  "lat": 30.1989,
+  "lon": 71.4714,
+  "wikidata": "Q15983527"
+ },
+ {
+  "city": "Multan",
+  "name": "Shahi Eid Gah Mosque",
+  "category": "Mosque",
+  "lat": 30.21079,
+  "lon": 71.47894,
+  "wikidata": "Q30595011"
+ },
+ {
+  "city": "Multan",
+  "name": "shrine of Bahauddin Zakariya",
+  "category": "Shrine",
+  "lat": 30.20056,
+  "lon": 71.47639,
+  "wikidata": "Q39061227"
+ },
+ {
+  "city": "Multan",
+  "name": "Nishtar Medical University",
+  "category": "University",
+  "lat": 30.20278,
+  "lon": 71.44167,
+  "wikidata": "Q7040801"
+ },
+ {
+  "city": "Multan",
+  "name": "Wafaq ul Madaris Al-Arabia, Pakistan",
+  "category": "University",
+  "lat": 30.1597,
+  "lon": 71.40229,
+  "wikidata": "Q6824754"
+ },
+ {
+  "city": "Multan",
+  "name": "Ibn-e-Qasim Bagh Stadium",
+  "category": "Stadium",
+  "lat": 30.19778,
+  "lon": 71.47417,
+  "wikidata": "Q5984148"
+ },
+ {
+  "city": "Multan",
+  "name": "Multan Fort",
+  "category": "Fort",
+  "lat": 30.19889,
+  "lon": 71.47333,
+  "wikidata": "Q6934350"
+ },
+ {
+  "city": "Multan",
+  "name": "Multan Cantonment railway station",
+  "category": "Railway station",
+  "lat": 30.181,
+  "lon": 71.4454,
+  "wikidata": "Q15260219"
+ },
+ {
+  "city": "Multan",
+  "name": "Jamia Qasim Ul Uloom",
+  "category": "University",
+  "lat": 30.2218,
+  "lon": 71.47403,
+  "wikidata": "Q66429779"
+ },
+ {
+  "city": "Multan",
+  "name": "Nishtar Hospital",
+  "category": "Hospital",
+  "lat": 30.2025,
+  "lon": 71.44444,
+  "wikidata": "Q14956771"
+ },
+ {
+  "city": "Multan",
+  "name": "shrine of Shamsuddin Sabzwari",
+  "category": "Shrine",
+  "lat": 30.20111,
+  "lon": 71.48417,
+  "wikidata": "Q100457785"
+ },
+ {
+  "city": "Multan",
+  "name": "Ali Muhammad Khan Mosque",
+  "category": "Mosque",
+  "lat": 30.19377,
+  "lon": 71.4733,
+  "wikidata": "Q118965342"
+ },
+ {
+  "city": "Multan",
+  "name": "Vans Agnew Monument",
+  "category": "Monument",
+  "lat": 30.19872,
+  "lon": 71.47483,
+  "wikidata": "Q118874725"
+ },
+ {
+  "city": "Multan",
+  "name": "Ghanta Ghar Chowk",
+  "category": "Square",
+  "lat": 30.19833,
+  "lon": 71.46889,
+  "wikidata": "Q5555628"
+ },
+ {
+  "city": "Dera Ghazi Khan",
+  "name": "Dera Ghazi Khan railway station",
+  "category": "Railway station",
+  "lat": 30.0507,
+  "lon": 70.6231,
+  "wikidata": "Q18388369"
+ },
+ {
+  "city": "Dera Ghazi Khan",
+  "name": "DG Khan Zoo",
+  "category": "Zoo",
+  "lat": 30.04159,
+  "lon": 70.6265,
+  "wikidata": "Q48732995"
+ },
+ {
+  "city": "Sahiwal",
+  "name": "Sahiwal railway station",
+  "category": "Railway station",
+  "lat": 30.65417,
+  "lon": 73.10139,
+  "wikidata": "Q18516056"
+ },
+ {
+  "city": "Okara",
+  "name": "Okara railway station",
+  "category": "Railway station",
+  "lat": 30.80528,
+  "lon": 73.44417,
+  "wikidata": "Q18516183"
+ },
+ {
+  "city": "Lahore",
+  "name": "Badshahi Mosque",
+  "category": "Mosque",
+  "lat": 31.58806,
+  "lon": 74.30944,
+  "wikidata": "Q330872"
+ },
+ {
+  "city": "Lahore",
+  "name": "Shalamar Gardens",
+  "category": "Garden",
+  "lat": 31.58583,
+  "lon": 74.38194,
+  "wikidata": "Q499527"
+ },
+ {
+  "city": "Lahore",
+  "name": "Lahore Fort",
+  "category": "Fort",
+  "lat": 31.59028,
+  "lon": 74.30972,
+  "wikidata": "Q613720"
+ },
+ {
+  "city": "Lahore",
+  "name": "Allama Iqbal International Airport",
+  "category": "Airport",
+  "lat": 31.52139,
+  "lon": 74.4025,
+  "wikidata": "Q60879"
+ },
+ {
+  "city": "Lahore",
+  "name": "Wazir Khan Mosque",
+  "category": "Mosque",
+  "lat": 31.58306,
+  "lon": 74.32333,
+  "wikidata": "Q2352054"
+ },
+ {
+  "city": "Lahore",
+  "name": "Tomb of Jahangir",
+  "category": "Shrine",
+  "lat": 31.6225,
+  "lon": 74.30306,
+  "wikidata": "Q1678536"
+ },
+ {
+  "city": "Lahore",
+  "name": "Lahore Museum",
+  "category": "Museum",
+  "lat": 31.56823,
+  "lon": 74.30817,
+  "wikidata": "Q1640876"
+ },
+ {
+  "city": "Lahore",
+  "name": "Gaddafi Stadium",
+  "category": "Stadium",
+  "lat": 31.51333,
+  "lon": 74.33333,
+  "wikidata": "Q1490881"
+ },
+ {
+  "city": "Lahore",
+  "name": "Moti Masjid",
+  "category": "Mosque",
+  "lat": 31.58833,
+  "lon": 74.31389,
+  "wikidata": "Q2503092"
+ },
+ {
+  "city": "Lahore",
+  "name": "Tomb of Nur Jahan",
+  "category": "Monument",
+  "lat": 31.6209,
+  "lon": 74.2947,
+  "wikidata": "Q17026183"
+ },
+ {
+  "city": "Lahore",
+  "name": "Tomb of Asif Khan",
+  "category": "Shrine",
+  "lat": 31.6225,
+  "lon": 74.2975,
+  "wikidata": "Q17026167"
+ },
+ {
+  "city": "Lahore",
+  "name": "Punjab Stadium",
+  "category": "Stadium",
+  "lat": 31.51083,
+  "lon": 74.33194,
+  "wikidata": "Q2741438"
+ },
+ {
+  "city": "Lahore",
+  "name": "Tomb of Allama Iqbal",
+  "category": "Shrine",
+  "lat": 31.5879,
+  "lon": 74.3113,
+  "wikidata": "Q7818633"
+ },
+ {
+  "city": "Lahore",
+  "name": "Tomb of Anarkali",
+  "category": "Monument",
+  "lat": 31.57861,
+  "lon": 74.36389,
+  "wikidata": "Q27437575"
+ },
+ {
+  "city": "Lahore",
+  "name": "Lahore Junction Railway Station",
+  "category": "Railway station",
+  "lat": 31.5772,
+  "lon": 74.3363,
+  "wikidata": "Q3695748"
+ },
+ {
+  "city": "Wagah Border",
+  "name": "Wagah railway station",
+  "category": "Railway station",
+  "lat": 31.5905,
+  "lon": 74.5758,
+  "wikidata": "Q15909046"
+ },
+ {
+  "city": "Wagah Border",
+  "name": "Jallo Park",
+  "category": "Park",
+  "lat": 31.5725,
+  "lon": 74.47722,
+  "wikidata": "Q6126895"
+ },
+ {
+  "city": "Kasur",
+  "name": "Kasur Museum",
+  "category": "Museum",
+  "lat": 31.1128,
+  "lon": 74.4668,
+  "wikidata": "Q113268188"
+ },
+ {
+  "city": "Kasur",
+  "name": "Kasur Junction railway station",
+  "category": "Railway station",
+  "lat": 31.1183,
+  "lon": 74.4424,
+  "wikidata": "Q18517053"
+ },
+ {
+  "city": "Sheikhupura",
+  "name": "Hiran Minar",
+  "category": "Monument",
+  "lat": 31.74301,
+  "lon": 73.9552,
+  "wikidata": "Q3785753"
+ },
+ {
+  "city": "Sheikhupura",
+  "name": "Qila Sheikhupura Junction railway station",
+  "category": "Railway station",
+  "lat": 31.718,
+  "lon": 73.9788,
+  "wikidata": "Q18516116"
+ },
+ {
+  "city": "Sheikhupura",
+  "name": "Sheikhupura Fort",
+  "category": "Fort",
+  "lat": 31.7,
+  "lon": 73.98333,
+  "wikidata": "Q18357797"
+ },
+ {
+  "city": "Sheikhupura",
+  "name": "Sheikhupura Stadium",
+  "category": "Stadium",
+  "lat": 31.708,
+  "lon": 73.975,
+  "wikidata": "Q25545688"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Iqbal Stadium",
+  "category": "Stadium",
+  "lat": 31.43389,
+  "lon": 73.08583,
+  "wikidata": "Q6065833"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Faisalabad Clock Tower",
+  "category": "Square",
+  "lat": 31.41867,
+  "lon": 73.07914,
+  "wikidata": "Q32395"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Faisalabad Railway Station",
+  "category": "Railway station",
+  "lat": 31.41722,
+  "lon": 73.09667,
+  "wikidata": "Q5431105"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "University of Agriculture Faisalabad",
+  "category": "University",
+  "lat": 31.4339,
+  "lon": 73.0649,
+  "wikidata": "Q7895024"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "National Textile University",
+  "category": "University",
+  "lat": 31.46305,
+  "lon": 73.14109,
+  "wikidata": "Q6978908"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Punjab Medical College",
+  "category": "University",
+  "lat": 31.45238,
+  "lon": 73.08427,
+  "wikidata": "Q7260276"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Gumti Water Fountain",
+  "category": "Monument",
+  "lat": 31.41908,
+  "lon": 73.08444,
+  "wikidata": "Q10510771"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Lyallpur Museum",
+  "category": "Museum",
+  "lat": 31.42177,
+  "lon": 73.08352,
+  "wikidata": "Q6707063"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Allied Hospital",
+  "category": "Hospital",
+  "lat": 31.44861,
+  "lon": 73.08083,
+  "wikidata": "Q4732576"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Prime Care Hospital",
+  "category": "Hospital",
+  "lat": 31.42917,
+  "lon": 73.13,
+  "wikidata": "Q30591344"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Government Municipal Degree College, Faisalabad",
+  "category": "College",
+  "lat": 31.41903,
+  "lon": 73.10678,
+  "wikidata": "Q85764185"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "Faisalabad Dry Port",
+  "category": "Port",
+  "lat": 31.4904,
+  "lon": 73.141,
+  "wikidata": "Q18326301"
+ },
+ {
+  "city": "Faisalabad",
+  "name": "DHQ Hospital, Faisalabad",
+  "category": "Hospital",
+  "lat": 31.42083,
+  "lon": 73.09444,
+  "wikidata": "Q30593162"
+ },
+ {
+  "city": "Jhang",
+  "name": "Heer and Ranjha's Tomb",
+  "category": "Shrine",
+  "lat": 31.27528,
+  "lon": 72.33694,
+  "wikidata": "Q60786107"
+ },
+ {
+  "city": "Jhang",
+  "name": "House of Abdus Salam, Jhang",
+  "category": "Palace",
+  "lat": 31.3058,
+  "lon": 72.3264,
+  "wikidata": "Q18125733"
+ },
+ {
+  "city": "Jhang",
+  "name": "Jhang Sadar Railway Station",
+  "category": "Railway station",
+  "lat": 31.2613,
+  "lon": 72.3262,
+  "wikidata": "Q6190851"
+ },
+ {
+  "city": "Jhang",
+  "name": "Government Post Graduate College Jhang",
+  "category": "College",
+  "lat": 31.29167,
+  "lon": 72.31528,
+  "wikidata": "Q15221958"
+ },
+ {
+  "city": "Sargodha",
+  "name": "PAF Base Mushaf",
+  "category": "Airport",
+  "lat": 32.04861,
+  "lon": 72.66528,
+  "wikidata": "Q3694556"
+ },
+ {
+  "city": "Sargodha",
+  "name": "University of Sargodha",
+  "category": "University",
+  "lat": 32.08217,
+  "lon": 72.68019,
+  "wikidata": "Q7896271"
+ },
+ {
+  "city": "Sargodha",
+  "name": "Sargodha Junction railway station",
+  "category": "Railway station",
+  "lat": 32.0839,
+  "lon": 72.6758,
+  "wikidata": "Q15410416"
+ },
+ {
+  "city": "Sargodha",
+  "name": "Sargodha Hockey Stadium",
+  "category": "Stadium",
+  "lat": 32.06715,
+  "lon": 72.65745,
+  "wikidata": "Q97354272"
+ },
+ {
+  "city": "Mianwali",
+  "name": "Mian Wali railway station",
+  "category": "Railway station",
+  "lat": 32.5793,
+  "lon": 71.5352,
+  "wikidata": "Q18517131"
+ },
+ {
+  "city": "Gujranwala",
+  "name": "Gujranwala railway station",
+  "category": "Railway station",
+  "lat": 32.19908,
+  "lon": 74.18141,
+  "wikidata": "Q18516907"
+ },
+ {
+  "city": "Gujranwala",
+  "name": "Jinnah Stadium",
+  "category": "Stadium",
+  "lat": 32.16361,
+  "lon": 74.19083,
+  "wikidata": "Q6202668"
+ },
+ {
+  "city": "Gujranwala",
+  "name": "Islam Medical College",
+  "category": "University",
+  "lat": 32.15438,
+  "lon": 74.18423,
+  "wikidata": "Q6081706"
+ },
+ {
+  "city": "Gujranwala",
+  "name": "Sheranwala Bagh",
+  "category": "Park",
+  "lat": 32.15556,
+  "lon": 74.18861,
+  "wikidata": "Q136488246"
+ },
+ {
+  "city": "Gujranwala",
+  "name": "St. Mary's Catholic Church",
+  "category": "Church",
+  "lat": 32.2267,
+  "lon": 74.2455,
+  "wikidata": "Q17199194"
+ },
+ {
+  "city": "Sialkot",
+  "name": "Sialkot Fort",
+  "category": "Fort",
+  "lat": 32.49389,
+  "lon": 74.54167,
+  "wikidata": "Q7506675"
+ },
+ {
+  "city": "Sialkot",
+  "name": "Iqbal Manzil",
+  "category": "Museum",
+  "lat": 32.50058,
+  "lon": 74.53784,
+  "wikidata": "Q6065794"
+ },
+ {
+  "city": "Sialkot",
+  "name": "Shivala Teja Singh temple",
+  "category": "Temple",
+  "lat": 32.4909,
+  "lon": 74.54505,
+  "wikidata": "Q65054296"
+ },
+ {
+  "city": "Sialkot",
+  "name": "Sialkot Junction railway station",
+  "category": "Railway station",
+  "lat": 32.4988,
+  "lon": 74.542,
+  "wikidata": "Q7506676"
+ },
+ {
+  "city": "Sialkot",
+  "name": "Murray College",
+  "category": "University",
+  "lat": 32.49912,
+  "lon": 74.54928,
+  "wikidata": "Q6939172"
+ },
+ {
+  "city": "Sialkot",
+  "name": "Bethania Hospital, Sialkot",
+  "category": "Hospital",
+  "lat": 32.5037,
+  "lon": 74.51077,
+  "wikidata": "Q4897693"
+ },
+ {
+  "city": "Sialkot",
+  "name": "University of Sialkot",
+  "category": "University",
+  "lat": 32.46583,
+  "lon": 74.51407,
+  "wikidata": "Q85812314"
+ },
+ {
+  "city": "Gujrat",
+  "name": "Gujrat railway station",
+  "category": "Railway station",
+  "lat": 32.5627,
+  "lon": 74.0645,
+  "wikidata": "Q18516908"
+ },
+ {
+  "city": "Gujrat",
+  "name": "Government Zamindar PG College, Gujrat",
+  "category": "College",
+  "lat": 32.6017,
+  "lon": 74.07785,
+  "wikidata": "Q85764192"
+ },
+ {
+  "city": "Gujrat",
+  "name": "Gujrat Fort",
+  "category": "Fort",
+  "lat": 32.57467,
+  "lon": 74.07656,
+  "wikidata": "Q118529378"
+ },
+ {
+  "city": "Gujrat",
+  "name": "Gujrat Airport",
+  "category": "Airport",
+  "lat": 32.6031,
+  "lon": 74.0771,
+  "wikidata": "Q35261901"
+ },
+ {
+  "city": "Jhelum",
+  "name": "CMH Masjid Jhelum",
+  "category": "Mosque",
+  "lat": 32.91722,
+  "lon": 73.69417,
+  "wikidata": "Q5012888"
+ },
+ {
+  "city": "Jhelum",
+  "name": "Jhelum railway station",
+  "category": "Railway station",
+  "lat": 32.9292,
+  "lon": 73.7259,
+  "wikidata": "Q18517002"
+ },
+ {
+  "city": "Jhelum",
+  "name": "St. John's Church",
+  "category": "Church",
+  "lat": 32.9214,
+  "lon": 73.7222,
+  "wikidata": "Q1660367"
+ },
+ {
+  "city": "Jhelum",
+  "name": "Combined Military Hospital Jhelum",
+  "category": "Hospital",
+  "lat": 32.91583,
+  "lon": 73.69694,
+  "wikidata": "Q5150870"
+ },
+ {
+  "city": "Rawalpindi",
+  "name": "Ayub National Park",
+  "category": "Park",
+  "lat": 33.57083,
+  "lon": 73.08056,
+  "wikidata": "Q9055975"
+ },
+ {
+  "city": "Rawalpindi",
+  "name": "Rawalpindi Railway Station",
+  "category": "Railway station",
+  "lat": 33.6036,
+  "lon": 73.0483,
+  "wikidata": "Q7296934"
+ },
+ {
+  "city": "Rawalpindi",
+  "name": "Krishna Temple, Rawalpindi",
+  "category": "Temple",
+  "lat": 33.6018,
+  "lon": 73.0525,
+  "wikidata": "Q104850822"
+ },
+ {
+  "city": "Rawalpindi",
+  "name": "Markazi Jamia Masjid",
+  "category": "Mosque",
+  "lat": 33.61842,
+  "lon": 73.05594,
+  "wikidata": "Q116457177"
+ },
+ {
+  "city": "Rawalpindi",
+  "name": "Liaquat National Bagh",
+  "category": "Park",
+  "lat": 33.60616,
+  "lon": 73.06442,
+  "wikidata": "Q629158"
+ },
+ {
+  "city": "Rawalpindi",
+  "name": "Military Hospital Rawalpindi",
+  "category": "Hospital",
+  "lat": 33.594,
+  "lon": 73.0436,
+  "wikidata": "Q6852053"
+ },
+ {
+  "city": "Rawalpindi",
+  "name": "Fatima Jinnah Women University",
+  "category": "University",
+  "lat": 33.5864,
+  "lon": 73.0645,
+  "wikidata": "Q5437851"
+ },
+ {
+  "city": "Rawalpindi",
+  "name": "National University of Pakistan",
+  "category": "University",
+  "lat": 33.59054,
+  "lon": 73.06259,
+  "wikidata": "Q121536439"
+ },
+ {
+  "city": "Attock",
+  "name": "Attock City Junction railway station",
+  "category": "Railway station",
+  "lat": 33.7746,
+  "lon": 72.3522,
+  "wikidata": "Q18346510"
+ },
+ {
+  "city": "Murree",
+  "name": "Ayubia National Park",
+  "category": "Park",
+  "lat": 34.06278,
+  "lon": 73.42778,
+  "wikidata": "Q3242261"
+ },
+ {
+  "city": "Murree",
+  "name": "Kohsar University",
+  "category": "University",
+  "lat": 33.9158,
+  "lon": 73.4062,
+  "wikidata": "Q107675527"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Faisal Mosque",
+  "category": "Mosque",
+  "lat": 33.72972,
+  "lon": 73.03722,
+  "wikidata": "Q500983"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Benazir Bhutto International Airport",
+  "category": "Airport",
+  "lat": 33.61639,
+  "lon": 73.09917,
+  "wikidata": "Q816717"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Lal Masjid",
+  "category": "Mosque",
+  "lat": 33.71286,
+  "lon": 73.08697,
+  "wikidata": "Q915851"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Pakistan Monument",
+  "category": "Monument",
+  "lat": 33.69333,
+  "lon": 73.06833,
+  "wikidata": "Q3695640"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Quaid-i-Azam University",
+  "category": "University",
+  "lat": 33.75,
+  "lon": 73.13333,
+  "wikidata": "Q2047109"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Margala Hills National Park",
+  "category": "Park",
+  "lat": 33.75028,
+  "lon": 73.04389,
+  "wikidata": "Q3243503"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Allama Iqbal Open University",
+  "category": "University",
+  "lat": 33.68285,
+  "lon": 73.05725,
+  "wikidata": "Q3694529"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Lok Virsa Museum",
+  "category": "Museum",
+  "lat": 33.68333,
+  "lon": 73.06667,
+  "wikidata": "Q3694624"
+ },
+ {
+  "city": "Islamabad",
+  "name": "International Islamic University Islamabad",
+  "category": "University",
+  "lat": 33.65673,
+  "lon": 73.02476,
+  "wikidata": "Q3918518"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Shakarparian",
+  "category": "Park",
+  "lat": 33.68861,
+  "lon": 73.08278,
+  "wikidata": "Q7462557"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Rawalpindi Cricket Stadium",
+  "category": "Stadium",
+  "lat": 33.65151,
+  "lon": 73.07606,
+  "wikidata": "Q7296930"
+ },
+ {
+  "city": "Islamabad",
+  "name": "National Art Gallery, Pakistan",
+  "category": "Museum",
+  "lat": 33.7305,
+  "lon": 73.091,
+  "wikidata": "Q6970474"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Islamabad Zoo",
+  "category": "Zoo",
+  "lat": 33.7343,
+  "lon": 73.05911,
+  "wikidata": "Q9097825"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Islamabad railway station",
+  "category": "Railway station",
+  "lat": 33.66365,
+  "lon": 73.04818,
+  "wikidata": "Q15228858"
+ },
+ {
+  "city": "Islamabad",
+  "name": "Fatima Jinnah Park",
+  "category": "Park",
+  "lat": 33.7017,
+  "lon": 73.0247,
+  "wikidata": "Q3305506"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Bacha Khan International Airport",
+  "category": "Airport",
+  "lat": 33.99389,
+  "lon": 71.51472,
+  "wikidata": "Q1516769"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Mohabbat Khan Mosque",
+  "category": "Mosque",
+  "lat": 34.01065,
+  "lon": 71.57318,
+  "wikidata": "Q2420356"
+ },
+ {
+  "city": "Peshawar",
+  "name": "University of Peshawar",
+  "category": "University",
+  "lat": 34.00833,
+  "lon": 71.48778,
+  "wikidata": "Q3918532"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Peshawar Museum",
+  "category": "Museum",
+  "lat": 34.00775,
+  "lon": 71.55826,
+  "wikidata": "Q1416493"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Bala Hisar Fort",
+  "category": "Fort",
+  "lat": 34.01278,
+  "lon": 71.56972,
+  "wikidata": "Q3696263"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Islamia College University",
+  "category": "University",
+  "lat": 33.99958,
+  "lon": 71.47592,
+  "wikidata": "Q3695156"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Bab-e-Khyber",
+  "category": "Monument",
+  "lat": 34.00249,
+  "lon": 71.37997,
+  "wikidata": "Q17002900"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Jamrud Fort",
+  "category": "Fort",
+  "lat": 34.0033,
+  "lon": 71.3785,
+  "wikidata": "Q6148167"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Gorkhatri",
+  "category": "Museum",
+  "lat": 34.00861,
+  "lon": 71.58111,
+  "wikidata": "Q5586577"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Qasim Ali Khan Mosque",
+  "category": "Mosque",
+  "lat": 34.00938,
+  "lon": 71.57118,
+  "wikidata": "Q22949263"
+ },
+ {
+  "city": "Peshawar",
+  "name": "All Saints Church, Peshawar",
+  "category": "Church",
+  "lat": 34.0053,
+  "lon": 71.5712,
+  "wikidata": "Q4729512"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Peshawar Zoo",
+  "category": "Zoo",
+  "lat": 34.01731,
+  "lon": 71.48972,
+  "wikidata": "Q42530840"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Gorakhnath Temple",
+  "category": "Temple",
+  "lat": 34.00821,
+  "lon": 71.58069,
+  "wikidata": "Q24952162"
+ },
+ {
+  "city": "Peshawar",
+  "name": "City Museum, Gorkhatri",
+  "category": "Museum",
+  "lat": 34.0078,
+  "lon": 71.5817,
+  "wikidata": "Q48730537"
+ },
+ {
+  "city": "Peshawar",
+  "name": "Kalibari Mandir, Peshawar",
+  "category": "Temple",
+  "lat": 34.01667,
+  "lon": 71.58333,
+  "wikidata": "Q24952158"
+ },
+ {
+  "city": "Torkham Border",
+  "name": "Landi Kotal railway station",
+  "category": "Railway station",
+  "lat": 34.09361,
+  "lon": 71.14611,
+  "wikidata": "Q15241469"
+ },
+ {
+  "city": "Nowshera",
+  "name": "Pakistan Air Force Academy",
+  "category": "Airport",
+  "lat": 34.08111,
+  "lon": 71.9725,
+  "wikidata": "Q3696005"
+ },
+ {
+  "city": "Nowshera",
+  "name": "Nowshera Junction railway station",
+  "category": "Railway station",
+  "lat": 34.0004,
+  "lon": 72.0053,
+  "wikidata": "Q18516193"
+ },
+ {
+  "city": "Nowshera",
+  "name": "College of Aeronautical Engineering",
+  "category": "University",
+  "lat": 34.0601,
+  "lon": 71.9798,
+  "wikidata": "Q5146611"
+ },
+ {
+  "city": "Nowshera",
+  "name": "Risalpur Airfield",
+  "category": "Airport",
+  "lat": 34.07889,
+  "lon": 71.97389,
+  "wikidata": "Q35294562"
+ },
+ {
+  "city": "Mardan",
+  "name": "Mardan Museum",
+  "category": "Museum",
+  "lat": 34.1967,
+  "lon": 72.0169,
+  "wikidata": "Q48730055"
+ },
+ {
+  "city": "Mardan",
+  "name": "Mardan Junction",
+  "category": "Railway station",
+  "lat": 34.18472,
+  "lon": 72.03278,
+  "wikidata": "Q18516314"
+ },
+ {
+  "city": "Mardan",
+  "name": "Abdul Wali Khan University Mardan",
+  "category": "University",
+  "lat": 34.1509,
+  "lon": 72.0474,
+  "wikidata": "Q16057940"
+ },
+ {
+  "city": "Mardan",
+  "name": "Bacha Khan Medical College",
+  "category": "University",
+  "lat": 34.1521,
+  "lon": 72.0292,
+  "wikidata": "Q18355930"
+ },
+ {
+  "city": "Mardan",
+  "name": "Anwar Ziad",
+  "category": "Monument",
+  "lat": 34.19181,
+  "lon": 72.03472,
+  "wikidata": "Q99521728"
+ },
+ {
+  "city": "Mardan",
+  "name": "Women University Mardan",
+  "category": "University",
+  "lat": 34.18792,
+  "lon": 72.03717,
+  "wikidata": "Q28129491"
+ },
+ {
+  "city": "Mingora (Swat)",
+  "name": "Saidu Sharif Airport",
+  "category": "Airport",
+  "lat": 34.81333,
+  "lon": 72.35278,
+  "wikidata": "Q3503421"
+ },
+ {
+  "city": "Mingora (Swat)",
+  "name": "Mahmud Ghaznavi Mosque",
+  "category": "Mosque",
+  "lat": 34.74321,
+  "lon": 72.31427,
+  "wikidata": "Q17009210"
+ },
+ {
+  "city": "Mingora (Swat)",
+  "name": "Saidu stupa, Swat",
+  "category": "Historic",
+  "lat": 34.75706,
+  "lon": 72.36222,
+  "wikidata": "Q40795218"
+ },
+ {
+  "city": "Mingora (Swat)",
+  "name": "Saidu Teaching Hospital",
+  "category": "Hospital",
+  "lat": 34.74949,
+  "lon": 72.35648,
+  "wikidata": "Q7399995"
+ },
+ {
+  "city": "Mingora (Swat)",
+  "name": "Fizagat Recreation Park",
+  "category": "Park",
+  "lat": 34.7925,
+  "lon": 72.37806,
+  "wikidata": "Q25051819"
+ },
+ {
+  "city": "Mingora (Swat)",
+  "name": "Fort of Raja-Gera",
+  "category": "Fort",
+  "lat": 34.74203,
+  "lon": 72.31314,
+  "wikidata": "Q105811384"
+ },
+ {
+  "city": "Chitral",
+  "name": "Chitral Gol National Park",
+  "category": "Park",
+  "lat": 35.93333,
+  "lon": 71.66667,
+  "wikidata": "Q1074949"
+ },
+ {
+  "city": "Chitral",
+  "name": "Chitral Airport",
+  "category": "Airport",
+  "lat": 35.88619,
+  "lon": 71.79992,
+  "wikidata": "Q2237915"
+ },
+ {
+  "city": "Chitral",
+  "name": "Chitral Museum",
+  "category": "Museum",
+  "lat": 35.8479,
+  "lon": 71.78606,
+  "wikidata": "Q48730396"
+ },
+ {
+  "city": "Chitral",
+  "name": "Kalasha Dur Museum",
+  "category": "Museum",
+  "lat": 35.69722,
+  "lon": 71.68194,
+  "wikidata": "Q48730555"
+ },
+ {
+  "city": "Chitral",
+  "name": "Shahi Mosque",
+  "category": "Mosque",
+  "lat": 35.85556,
+  "lon": 71.78944,
+  "wikidata": "Q30642449"
+ },
+ {
+  "city": "Chitral",
+  "name": "Chitral Fort",
+  "category": "Fort",
+  "lat": 35.8547,
+  "lon": 71.7913,
+  "wikidata": "Q30624720"
+ },
+ {
+  "city": "Kohat",
+  "name": "PAF Base Kohat",
+  "category": "Airport",
+  "lat": 33.57056,
+  "lon": 71.43944,
+  "wikidata": "Q3696007"
+ },
+ {
+  "city": "Kohat",
+  "name": "Tanda Dam",
+  "category": "Dam",
+  "lat": 33.57033,
+  "lon": 71.39732,
+  "wikidata": "Q7682393"
+ },
+ {
+  "city": "Kohat",
+  "name": "Kohat Cantonment railway station",
+  "category": "Railway station",
+  "lat": 33.57194,
+  "lon": 71.45139,
+  "wikidata": "Q18517096"
+ },
+ {
+  "city": "Bannu",
+  "name": "Bannu Airport",
+  "category": "Airport",
+  "lat": 32.97194,
+  "lon": 70.52417,
+  "wikidata": "Q2789479"
+ },
+ {
+  "city": "Bannu",
+  "name": "Bannu Museum",
+  "category": "Museum",
+  "lat": 32.98647,
+  "lon": 70.6135,
+  "wikidata": "Q48730043"
+ },
+ {
+  "city": "Bannu",
+  "name": "Bannu Medical College",
+  "category": "University",
+  "lat": 32.9861,
+  "lon": 70.5992,
+  "wikidata": "Q17016519"
+ },
+ {
+  "city": "Dera Ismail Khan",
+  "name": "Dera Ismail Khan Airport",
+  "category": "Airport",
+  "lat": 31.90917,
+  "lon": 70.89639,
+  "wikidata": "Q1657797"
+ },
+ {
+  "city": "Dera Ismail Khan",
+  "name": "Gomal University",
+  "category": "University",
+  "lat": 31.81667,
+  "lon": 70.91667,
+  "wikidata": "Q13211646"
+ },
+ {
+  "city": "Abbottabad",
+  "name": "Ilyasi Mosque",
+  "category": "Mosque",
+  "lat": 34.17115,
+  "lon": 73.25878,
+  "wikidata": "Q110120869"
+ },
+ {
+  "city": "Abbottabad",
+  "name": "Abbottabad Cricket Stadium",
+  "category": "Stadium",
+  "lat": 34.15628,
+  "lon": 73.26156,
+  "wikidata": "Q4664394"
+ },
+ {
+  "city": "Abbottabad",
+  "name": "St. Luke's Church",
+  "category": "Church",
+  "lat": 34.1498,
+  "lon": 73.2134,
+  "wikidata": "Q1659212"
+ },
+ {
+  "city": "Abbottabad",
+  "name": "Ayub Medical College",
+  "category": "Hospital",
+  "lat": 34.2043,
+  "lon": 73.2385,
+  "wikidata": "Q4831775"
+ },
+ {
+  "city": "Abbottabad",
+  "name": "Azad Jammu and Kashmir Medical College",
+  "category": "University",
+  "lat": 34.21,
+  "lon": 73.28,
+  "wikidata": "Q18385303"
+ },
+ {
+  "city": "Abbottabad",
+  "name": "Abbottabad Airport",
+  "category": "Airport",
+  "lat": 34.15,
+  "lon": 73.21667,
+  "wikidata": "Q4664392"
+ },
+ {
+  "city": "Abbottabad",
+  "name": "Ayub College of Dentistry",
+  "category": "University",
+  "lat": 34.2016,
+  "lon": 73.2364,
+  "wikidata": "Q4831761"
+ },
+ {
+  "city": "Abbottabad",
+  "name": "Abbottabad International Medical College",
+  "category": "University",
+  "lat": 34.2284,
+  "lon": 73.2415,
+  "wikidata": "Q4664393"
+ },
+ {
+  "city": "Mansehra",
+  "name": "Mansehra Rock Edicts",
+  "category": "Historic",
+  "lat": 34.33333,
+  "lon": 73.16667,
+  "wikidata": "Q6751573"
+ },
+ {
+  "city": "Mansehra",
+  "name": "Mansehra Shiva Temple",
+  "category": "Temple",
+  "lat": 34.39764,
+  "lon": 73.21869,
+  "wikidata": "Q85846541"
+ },
+ {
+  "city": "Mansehra",
+  "name": "Bach Christian Hospital",
+  "category": "Hospital",
+  "lat": 34.264,
+  "lon": 73.236,
+  "wikidata": "Q118875480"
+ },
+ {
+  "city": "Naran",
+  "name": "Lake Saiful Muluk",
+  "category": "Lake",
+  "lat": 34.87667,
+  "lon": 73.69417,
+  "wikidata": "Q523461"
+ },
+ {
+  "city": "Naran",
+  "name": "Ansoo Lake",
+  "category": "Lake",
+  "lat": 34.814,
+  "lon": 73.67664,
+  "wikidata": "Q3246863"
+ },
+ {
+  "city": "Naran",
+  "name": "Saiful Muluk National Park",
+  "category": "Park",
+  "lat": 34.86667,
+  "lon": 73.68333,
+  "wikidata": "Q941989"
+ },
+ {
+  "city": "Muzaffarabad",
+  "name": "Muzaffarabad Airport",
+  "category": "Airport",
+  "lat": 34.33917,
+  "lon": 73.50861,
+  "wikidata": "Q1529222"
+ },
+ {
+  "city": "Muzaffarabad",
+  "name": "Muzaffarabad Cricket Stadium",
+  "category": "Stadium",
+  "lat": 34.35833,
+  "lon": 73.47222,
+  "wikidata": "Q106390458"
+ },
+ {
+  "city": "Muzaffarabad",
+  "name": "Muzaffarabad Fort",
+  "category": "Fort",
+  "lat": 34.38222,
+  "lon": 73.46472,
+  "wikidata": "Q6944356"
+ },
+ {
+  "city": "Muzaffarabad",
+  "name": "Abbas Institute of Medical Sciences",
+  "category": "Hospital",
+  "lat": 34.33118,
+  "lon": 73.46861,
+  "wikidata": "Q28223487"
+ },
+ {
+  "city": "Muzaffarabad",
+  "name": "Subri Lake",
+  "category": "Lake",
+  "lat": 34.324,
+  "lon": 73.52,
+  "wikidata": "Q7361559"
+ },
+ {
+  "city": "Chilas",
+  "name": "Chilas Airport",
+  "category": "Airport",
+  "lat": 35.42694,
+  "lon": 74.085,
+  "wikidata": "Q3275133"
+ },
+ {
+  "city": "Gilgit",
+  "name": "Gilgit Airport",
+  "category": "Airport",
+  "lat": 35.91861,
+  "lon": 74.33361,
+  "wikidata": "Q2985800"
+ },
+ {
+  "city": "Gilgit",
+  "name": "Kargah Buddha",
+  "category": "Historic",
+  "lat": 35.91111,
+  "lon": 74.26278,
+  "wikidata": "Q18126603"
+ },
+ {
+  "city": "Gilgit",
+  "name": "Karakoram International University",
+  "category": "University",
+  "lat": 35.92194,
+  "lon": 74.36556,
+  "wikidata": "Q6368138"
+ },
+ {
+  "city": "Gilgit",
+  "name": "DHQ Hospital Gilgit",
+  "category": "Hospital",
+  "lat": 35.9188,
+  "lon": 74.3033,
+  "wikidata": "Q30315043"
+ },
+ {
+  "city": "Hunza (Karimabad)",
+  "name": "Attabad Lake",
+  "category": "Lake",
+  "lat": 36.33684,
+  "lon": 74.86753,
+  "wikidata": "Q780770"
+ },
+ {
+  "city": "Hunza (Karimabad)",
+  "name": "Baltit Fort",
+  "category": "Fort",
+  "lat": 36.32556,
+  "lon": 74.66972,
+  "wikidata": "Q1247039"
+ },
+ {
+  "city": "Hunza (Karimabad)",
+  "name": "Altit Fort",
+  "category": "Fort",
+  "lat": 36.31688,
+  "lon": 74.68209,
+  "wikidata": "Q1438427"
+ },
+ {
+  "city": "Hunza (Karimabad)",
+  "name": "Kacheli Lake",
+  "category": "Lake",
+  "lat": 36.19828,
+  "lon": 74.59022,
+  "wikidata": "Q106103052"
+ },
+ {
+  "city": "Skardu",
+  "name": "Skardu Airport",
+  "category": "Airport",
+  "lat": 35.33556,
+  "lon": 75.53611,
+  "wikidata": "Q2633552"
+ },
+ {
+  "city": "Skardu",
+  "name": "Skardu Fort",
+  "category": "Fort",
+  "lat": 35.3039,
+  "lon": 75.6389,
+  "wikidata": "Q1438714"
+ },
+ {
+  "city": "Skardu",
+  "name": "Amburiq Mosque",
+  "category": "Mosque",
+  "lat": 35.4135,
+  "lon": 75.7382,
+  "wikidata": "Q14762423"
+ },
+ {
+  "city": "Skardu",
+  "name": "Satpara Dam",
+  "category": "Dam",
+  "lat": 35.24444,
+  "lon": 75.63722,
+  "wikidata": "Q7426443"
+ },
+ {
+  "city": "Skardu",
+  "name": "Shigar Fort",
+  "category": "Fort",
+  "lat": 35.42276,
+  "lon": 75.74252,
+  "wikidata": "Q14762111"
+ },
+ {
+  "city": "Skardu",
+  "name": "Zharba Lake",
+  "category": "Lake",
+  "lat": 35.3625,
+  "lon": 75.7,
+  "wikidata": "Q24944870"
+ },
+ {
+  "city": "Skardu",
+  "name": "University of Baltistan",
+  "category": "University",
+  "lat": 35.29917,
+  "lon": 75.70439,
+  "wikidata": "Q60744098"
+ },
+ {
+  "city": "Skardu",
+  "name": "Katpana Lake",
+  "category": "Lake",
+  "lat": 35.31667,
+  "lon": 75.57611,
+  "wikidata": "Q98969485"
+ },
+ {
+  "city": "Quetta",
+  "name": "Quetta International Airport",
+  "category": "Airport",
+  "lat": 30.25214,
+  "lon": 66.93868,
+  "wikidata": "Q31581"
+ },
+ {
+  "city": "Quetta",
+  "name": "University of Balochistan",
+  "category": "University",
+  "lat": 30.166,
+  "lon": 66.99,
+  "wikidata": "Q3306049"
+ },
+ {
+  "city": "Quetta",
+  "name": "Quetta railway station",
+  "category": "Railway station",
+  "lat": 30.1915,
+  "lon": 67.0009,
+  "wikidata": "Q7271569"
+ },
+ {
+  "city": "Quetta",
+  "name": "Ayub National Stadium",
+  "category": "Stadium",
+  "lat": 30.20167,
+  "lon": 66.99806,
+  "wikidata": "Q4831770"
+ },
+ {
+  "city": "Quetta",
+  "name": "Bolan Medical College",
+  "category": "University",
+  "lat": 30.19134,
+  "lon": 66.97363,
+  "wikidata": "Q4938910"
+ },
+ {
+  "city": "Quetta",
+  "name": "Sadiq Shaeed Stadium",
+  "category": "Stadium",
+  "lat": 30.19163,
+  "lon": 67.01923,
+  "wikidata": "Q28450860"
+ },
+ {
+  "city": "Quetta",
+  "name": "Quetta Fort",
+  "category": "Fort",
+  "lat": 30.21028,
+  "lon": 67.00944,
+  "wikidata": "Q18210857"
+ },
+ {
+  "city": "Quetta",
+  "name": "Balochistan University of Information Technology, Engineering and Management Sciences",
+  "category": "University",
+  "lat": 30.26886,
+  "lon": 66.94413,
+  "wikidata": "Q4852459"
+ },
+ {
+  "city": "Quetta",
+  "name": "Askary Park",
+  "category": "Park",
+  "lat": 30.22444,
+  "lon": 67.00694,
+  "wikidata": "Q31891337"
+ },
+ {
+  "city": "Quetta",
+  "name": "Qayyum Papa Stadium",
+  "category": "Stadium",
+  "lat": 30.1874,
+  "lon": 67.0351,
+  "wikidata": "Q124727387"
+ },
+ {
+  "city": "Quetta",
+  "name": "Chiltan Park",
+  "category": "Park",
+  "lat": 30.20444,
+  "lon": 67.02917,
+  "wikidata": "Q34924386"
+ },
+ {
+  "city": "Quetta",
+  "name": "Kili Ghul Mohammad",
+  "category": "Historic",
+  "lat": 30.25,
+  "lon": 66.98333,
+  "wikidata": "Q107547379"
+ },
+ {
+  "city": "Chaman Border",
+  "name": "Chaman railway station",
+  "category": "Railway station",
+  "lat": 30.9214,
+  "lon": 66.4394,
+  "wikidata": "Q18386829"
+ },
+ {
+  "city": "Zhob",
+  "name": "Zhob Airport",
+  "category": "Airport",
+  "lat": 31.35833,
+  "lon": 69.46361,
+  "wikidata": "Q3502837"
+ },
+ {
+  "city": "Loralai",
+  "name": "Loralai Airport",
+  "category": "Airport",
+  "lat": 30.3555,
+  "lon": 68.6135,
+  "wikidata": "Q35275902"
+ },
+ {
+  "city": "Sibi",
+  "name": "Sibi Airport",
+  "category": "Airport",
+  "lat": 29.57444,
+  "lon": 67.84306,
+  "wikidata": "Q3694538"
+ },
+ {
+  "city": "Sibi",
+  "name": "Sibi railway station",
+  "category": "Railway station",
+  "lat": 29.5475,
+  "lon": 67.8699,
+  "wikidata": "Q7507057"
+ },
+ {
+  "city": "Kalat",
+  "name": "Kalat Kali Temple",
+  "category": "Temple",
+  "lat": 29.0304,
+  "lon": 66.58,
+  "wikidata": "Q24952147"
+ },
+ {
+  "city": "Khuzdar",
+  "name": "Khuzdar Airport",
+  "category": "Airport",
+  "lat": 27.79444,
+  "lon": 66.64028,
+  "wikidata": "Q3694528"
+ },
+ {
+  "city": "Khuzdar",
+  "name": "Balochistan University of Engineering and Technology",
+  "category": "University",
+  "lat": 27.8203,
+  "lon": 66.6272,
+  "wikidata": "Q4852460"
+ },
+ {
+  "city": "Ormara",
+  "name": "Ormara Airport",
+  "category": "Airport",
+  "lat": 25.27472,
+  "lon": 64.58611,
+  "wikidata": "Q7103370"
+ },
+ {
+  "city": "Ormara",
+  "name": "Ormara Turtle Beaches",
+  "category": "Beach",
+  "lat": 25.169,
+  "lon": 64.627,
+  "wikidata": "Q7103369"
+ },
+ {
+  "city": "Gwadar",
+  "name": "Gwadar International Airport",
+  "category": "Airport",
+  "lat": 25.23306,
+  "lon": 62.32944,
+  "wikidata": "Q2639197"
+ },
+ {
+  "city": "Gwadar",
+  "name": "Pak–China Friendship Hospital",
+  "category": "Hospital",
+  "lat": 25.1865,
+  "lon": 62.3321,
+  "wikidata": "Q48732140"
+ },
+ {
+  "city": "Gwadar",
+  "name": "University of Gwadar",
+  "category": "University",
+  "lat": 25.1895,
+  "lon": 62.314,
+  "wikidata": "Q117770203"
+ },
+ {
+  "city": "Turbat",
+  "name": "Turbat International Airport",
+  "category": "Airport",
+  "lat": 25.98639,
+  "lon": 63.03028,
+  "wikidata": "Q2633549"
+ },
+ {
+  "city": "Turbat",
+  "name": "Sassi Punnu Fort",
+  "category": "Fort",
+  "lat": 26.034,
+  "lon": 63.013,
+  "wikidata": "Q96405010"
+ },
+ {
+  "city": "Panjgur",
+  "name": "Panjgur Airport",
+  "category": "Airport",
+  "lat": 26.95472,
+  "lon": 64.1325,
+  "wikidata": "Q3502854"
+ },
+ {
+  "city": "Dalbandin",
+  "name": "Dalbandin Airport",
+  "category": "Airport",
+  "lat": 28.875,
+  "lon": 64.40444,
+  "wikidata": "Q1658016"
+ },
+ {
+  "city": "Dalbandin",
+  "name": "Dalbandin railway station",
+  "category": "Railway station",
+  "lat": 28.8906,
+  "lon": 64.4091,
+  "wikidata": "Q18388010"
+ },
+ {
+  "city": "Taftan Border",
+  "name": "Kuhi-Taftan railway station",
+  "category": "Railway station",
+  "lat": 28.9726,
+  "lon": 61.557,
+  "wikidata": "Q18517127"
+ },
+ {
+  "city": "Taftan Border",
+  "name": "Taftan Airport",
+  "category": "Airport",
+  "lat": 28.9642,
+  "lon": 61.5954,
+  "wikidata": "Q35308929"
+ }
+]

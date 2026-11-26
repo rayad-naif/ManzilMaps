@@ -4,7 +4,7 @@
 
 > **Manzil (منزل) means "destination" in Urdu. In one word: _Navigator_.** It's a small Google Maps "brain" for Pakistan. You pick cities and it finds the shortest road, plans a delivery tour through many stops, packs the truck, and analyses the highway network.
 
-Manzil Maps models 64 Pakistani cities, border crossings and mountain towns, linked by 83 motorway and highway segments (M-1 … M-16, N-5, N-25, N-35 KKH, N-55 Indus Highway, …). It answers the questions a courier or logistics company asks every day:
+Manzil Maps models 64 Pakistani cities, border crossings and mountain towns, plus hundreds of real landmarks inside them, linked by 83 motorway and highway segments (M-1 … M-16, N-5, N-25, N-35 KKH, N-55 Indus Highway, …). It answers the questions a courier or logistics company asks every day:
 
 - How do I get from Karachi to Gilgit?
 - In what order should a truck from Lahore visit 8 Punjab cities?
@@ -34,7 +34,7 @@ Then open **http://localhost:5000**.
 | `dotnet run --project src/ManzilMaps.Web -c Release` | Web app on http://localhost:5000 |
 | `dotnet run --project src/ManzilMaps.Cli -c Release` | Terminal version (generated city) |
 | `dotnet run --project src/ManzilMaps.Cli -c Release -- --demo` | Terminal: runs every feature with no prompts |
-| `dotnet test` | Runs the 97 tests (unit tests + web API integration tests) |
+| `dotnet test` | Runs the 108 tests (unit tests + web API integration tests) |
 
 ---
 
@@ -65,6 +65,8 @@ These keys are sent to the browser, as both providers require. Restrict them to 
 **Low network use:** Leaflet is bundled in `wwwroot/lib`, and every algorithm runs on your own machine. The only network traffic is the map images. With no internet, choose **Offline** and everything still works.
 
 ### About the data
+**Landmarks** (mosques, shrines, forts, museums, universities, hospitals, airports, stations, parks…) come from [Wikidata](https://www.wikidata.org), which is free CC0 data. For each city the most notable places are chosen, ranked by how many Wikipedia language editions cover them, with at most 3 per category. Inside a city each landmark connects to the city centre and to its two nearest landmarks by "city roads". Those are estimated at 1.3× the straight-line distance, because streets aren't straight. The list is `src/ManzilMaps.Core/Data/pakistan-landmarks.json`, which you can edit to add your own places.
+
 City coordinates are real (WGS-84, accurate to about 1 km). Road lengths are **approximate** driving distances. Commonly quoted figures are used where they exist (e.g. M-2 Lahore–Islamabad 375 km); otherwise the great-circle distance is multiplied by a terrain factor (1.2 on plains, up to 1.5 on mountain roads). Roads are drawn as straight lines between cities, not along the real road shape. It's a model of the network, so don't use it for actual navigation.
 
 ---
@@ -73,7 +75,7 @@ City coordinates are real (WGS-84, accurate to about 1 km). Road lengths are **a
 
 | Tab | What you do |
 |---|---|
-| 🧭 Route | Choose two cities (type, or click them on the map). Get the route, highways used, distance, driving time, and a Dijkstra / A\* / Bellman–Ford comparison |
+| 🧭 Routes | Choose any two places, cities or landmarks (type, or click them on the map). **Every sensible route is drawn at once**, ranked shortest first. Each alternative explains *why* it's longer: where it splits off, where it rejoins, and how many km that detour adds. Includes turn-by-turn directions and a Dijkstra / A\* / Bellman–Ford comparison |
 | 🚚 Tour | Pick a hub and up to 15 stops for the exact optimum (or 40 with the heuristic). Presets: Punjab run, Northern areas, all 18 big cities |
 | 📦 Truck | Drag the capacity slider. DP and greedy cargo choices update live (rice, Sialkot footballs, Multan mangoes…) |
 | 🔌 Network | Minimum spanning tree of the highway network, drawn in green |
@@ -91,6 +93,7 @@ City coordinates are real (WGS-84, accurate to about 1 km). Road lengths are **a
 | 🌍 Geography | Real distances on Earth | **Haversine** great-circle distance, equirectangular projection for the k-d tree |
 | 🗺 City map | Draw the network in the terminal | k-d tree (road generation), union-find (connectivity), Bresenham line rasterisation |
 | 🧭 Shortest route | Fastest path A → B | **Dijkstra**, **A\*** (Euclidean heuristic), **Bellman–Ford**, indexed min-PQ, **LRU cache** |
+| 🛣 Alternative routes | Next-best routes, ranked, with reasons | **Yen's k-shortest loopless paths**, divergence analysis (longest common prefix/suffix) |
 | 🚚 Delivery tour | Visit N stops and return (TSP) | **Held–Karp bitmask DP** (exact), **nearest-neighbour + 2-opt** (heuristic), multi-source Dijkstra |
 | 📦 Load the truck | Max value under weight limit | **0/1 knapsack DP** with reconstruction, greedy baseline for comparison |
 | 🔌 Cheapest network | Connect everything with minimum road length | **Kruskal** (merge sort + union-find), **Prim** (indexed PQ) |
@@ -125,7 +128,7 @@ ManzilMaps.sln
 │   │   ├── PlannerService.cs       singleton owning the Pakistan map + thread-safe route cache
 │   │   └── wwwroot/                index.html, app.js, app.css, lib/ (vendored Leaflet, GoogleMutant)
 │   └── ManzilMaps.Cli/             ← Spectre.Console terminal front-end
-└── tests/ManzilMaps.Tests/         ← xUnit: 97 tests (unit + WebApplicationFactory integration)
+└── tests/ManzilMaps.Tests/         ← xUnit: 108 tests (unit + WebApplicationFactory integration)
 ```
 
 More detail:
@@ -140,6 +143,8 @@ Most of the tests check correctness against an independent method rather than a 
 
 | Under test | Checked against |
 |---|---|
+| Yen's k-shortest paths | Exhaustive enumeration of every simple path on 5 random graphs: same costs in the same order, loop-free, no duplicates |
+| Route explanations | The detour accounts for exactly the extra km; alternatives differ at city level; same-city routes stay inside the city |
 | Dijkstra, A\*, Bellman–Ford | Floyd–Warshall on 5 random geometric graphs × 25 queries; path cost is recomputed edge by edge |
 | Held–Karp | Brute-force permutation search (n ≤ 9) |
 | 2-opt | Held–Karp; must be valid and within 25% of optimal |
@@ -157,7 +162,7 @@ Most of the tests check correctness against an independent method rather than a 
 
 ```bash
 dotnet test
-# Passed!  - Failed: 0, Passed: 97, Skipped: 0, Total: 97
+# Passed!  - Failed: 0, Passed: 108, Skipped: 0, Total: 108
 ```
 
 ---

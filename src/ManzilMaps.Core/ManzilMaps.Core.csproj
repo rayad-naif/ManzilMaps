@@ -9,4 +9,8 @@
     <InternalsVisibleTo>ManzilMaps.Tests</InternalsVisibleTo>
   </PropertyGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Data\*.json" LogicalName="ManzilMaps.Core.Data.%(Filename)%(Extension)" />
+  </ItemGroup>
+
 </Project>

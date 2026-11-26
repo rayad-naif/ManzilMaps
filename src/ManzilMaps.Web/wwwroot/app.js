@@ -5,6 +5,15 @@
 
 const PK_CENTER = [30.0, 69.6];
 const PK_BOUNDS = [[23.5, 60.5], [37.2, 77.9]];
+const LANDMARK_ZOOM = 10; // landmarks and city roads appear from this zoom level
+const ROUTE_COLORS = ['#e8590c', '#1c7ed6', '#9c36b5', '#0ca678', '#f08c00', '#d6336c', '#5c7cfa', '#74b816'];
+const CATEGORY_ICONS = {
+  Mosque: '🕌', Shrine: '🕌', Church: '⛪', Temple: '🛕', Gurdwara: '🛕', Fort: '🏰', Monument: '🗿', Museum: '🏛️',
+  Park: '🌳', Zoo: '🦁', Garden: '🌳', Lake: '🏞️', Viewpoint: '🔭', Attraction: '⭐', Historic: '🏛️', Tomb: '🕌',
+  University: '🎓', College: '🎓', Hospital: '🏥', Airport: '✈️', 'Railway station': '🚉', 'Bus station': '🚌',
+  Stadium: '🏟️', Mall: '🛍️', Market: '🛒', Bridge: '🌉', Beach: '🏖️', Port: '⚓', Border: '🛂', Square: '📍',
+};
+const categoryIcon = c => CATEGORY_ICONS[c] ?? '📍';
 
 // ───────────────────────────── map providers ─────────────────────────────
 const esri = (path, name, maxZoom = 19) => ({
@@ -61,7 +70,7 @@ const S = {
 };
 const $ = sel => document.querySelector(sel);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const km = v => `${Math.round(v).toLocaleString()} km`;
+const km = v => (v < 1 ? `${Math.round(v * 1000).toLocaleString()} m` : v < 20 ? `${(Math.round(v * 10) / 10).toLocaleString()} km` : `${Math.round(v).toLocaleString()} km`);
 const fmt = (v, d = 1) => Number(v).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const store = {
@@ -85,7 +94,10 @@ function hint(msg) { const h = $('#hint'); h.textContent = msg || ''; h.hidden =
 function setOverlay(lines = [], markers = [], fit = true) {
   S.overlay = { lines, markers };
   Engine.current().draw();
-  if (fit) Engine.current().fit(lines.flatMap(l => l.ids).concat(markers.filter(m => m.id != null).map(m => m.id)), markers.filter(m => m.latlng).map(m => m.latlng));
+  if (!fit) return;
+  const ids = lines.flatMap(l => l.ids ?? []).concat(markers.filter(m => m.id != null).map(m => m.id));
+  const latlngs = markers.filter(m => m.latlng).map(m => m.latlng).concat(lines.flatMap(l => l.latlngs ?? []));
+  Engine.current().fit(ids, latlngs);
 }
 const cityLatLng = id => [S.cities[id].lat, S.cities[id].lon];
 
@@ -126,13 +138,23 @@ const LeafletEngine = {
     if (!this.map) return;
     this.network.clearLayers();
     const road = css('--road');
+    const zoom = this.map.getZoom();
+    const showLocal = zoom >= LANDMARK_ZOOM; // landmarks and city roads only when zoomed into a city
     for (const r of S.roads) {
-      L.polyline([cityLatLng(r.from), cityLatLng(r.to)], { color: road, weight: 2, opacity: .55, interactive: true })
+      if (r.local && !showLocal) continue;
+      L.polyline([cityLatLng(r.from), cityLatLng(r.to)], { color: road, weight: r.local ? 1.5 : 2, opacity: r.local ? .45 : .55, dashArray: r.local ? '3 4' : null, interactive: true })
         .bindTooltip(`${esc(r.highway ?? 'Road')} · ${km(r.km)}<br><span class="muted">${esc(S.cities[r.from].name)} ↔ ${esc(S.cities[r.to].name)}</span>`, { sticky: true })
         .addTo(this.network);
     }
-    const showLabels = this.map.getZoom() >= 7;
+    const showLabels = zoom >= 7;
     for (const c of S.cities) {
+      if (c.kind === 'landmark') {
+        if (!showLocal) continue;
+        const lm = L.circleMarker([c.lat, c.lon], { radius: 5, color: '#ffffff', weight: 1.5, fillColor: css('--route-2'), fillOpacity: .95 }).addTo(this.network);
+        lm.bindTooltip(`${categoryIcon(c.category)} <b>${esc(c.name)}</b><br><span class="muted">${esc(c.category ?? 'Landmark')}</span>`, { direction: 'top' });
+        lm.on('click', e => { L.DomEvent.stopPropagation(e); S.onCityClick?.(c); });
+        continue;
+      }
       const color = S.cityStyle?.(c) ?? (c.hub ? css('--accent') : '#ffffff');
       const m = L.circleMarker([c.lat, c.lon], {
         radius: c.hub ? 7 : 5, color: c.hub ? '#ffffff' : css('--accent'), weight: 2, fillColor: color, fillOpacity: 1,
@@ -148,8 +170,10 @@ const LeafletEngine = {
     this.overlayLayer.clearLayers();
     for (const l of S.overlay.lines) {
       const pts = l.latlngs ?? l.ids.map(cityLatLng);
-      if (l.halo !== false) L.polyline(pts, { color: '#ffffff', weight: (l.weight ?? 5) + 4, opacity: .8, interactive: false }).addTo(this.overlayLayer);
-      L.polyline(pts, { color: l.color ?? css('--route'), weight: l.weight ?? 5, opacity: .95, dashArray: l.dash, interactive: false }).addTo(this.overlayLayer);
+      if (l.halo !== false) L.polyline(pts, { color: '#ffffff', weight: (l.weight ?? 5) + 4, opacity: .8 * (l.opacity ?? 1), interactive: false }).addTo(this.overlayLayer);
+      const line = L.polyline(pts, { color: l.color ?? css('--route'), weight: l.weight ?? 5, opacity: l.opacity ?? .95, dashArray: l.dash, interactive: !!l.onClick }).addTo(this.overlayLayer);
+      if (l.tooltip) line.bindTooltip(esc(l.tooltip), { sticky: true });
+      if (l.onClick) line.on('click', e => { L.DomEvent.stopPropagation(e); l.onClick(); });
     }
     for (const m of S.overlay.markers) {
       const ll = m.latlng ?? cityLatLng(m.id);
@@ -160,10 +184,15 @@ const LeafletEngine = {
 
   fit(ids, latlngs = []) {
     const pts = ids.map(cityLatLng).concat(latlngs);
-    if (pts.length >= 2) this.map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 9 });
-    else if (pts.length === 1) this.map.setView(pts[0], Math.max(this.map.getZoom(), 8));
+    const go = () => {
+      if (pts.length >= 2) this.map.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 });
+      else if (pts.length === 1) this.map.setView(pts[0], Math.max(this.map.getZoom(), 12));
+    };
+    // Leaflet drops a new view change requested while a zoom animation is still running
+    // (e.g. a second search right after the first): wait for that animation to finish.
+    if (this.map._animatingZoom) this.map.once('zoomend', go); else go();
   },
-  flyTo(id) { this.map.flyTo(cityLatLng(id), 9, { duration: .8 }); },
+  flyTo(id) { this.map.flyTo(cityLatLng(id), S.cities[id].kind === 'landmark' ? 15 : 11, { duration: .8 }); },
   show(v) { $('#map').hidden = !v; if (v) setTimeout(() => this.map.invalidateSize(), 0); },
 };
 
@@ -226,8 +255,8 @@ const AppleEngine = {
     const roadStyle = new mapkit.Style({ lineWidth: 2, strokeColor: '#7a857d', strokeOpacity: .7 });
     const roads = S.roads.map(r => new mapkit.PolylineOverlay([this.coord(cityLatLng(r.from)), this.coord(cityLatLng(r.to))], { style: roadStyle }));
     const cities = S.cities.map(c => new mapkit.MarkerAnnotation(this.coord([c.lat, c.lon]), {
-      title: c.name, subtitle: c.region, color: S.cityStyle?.(c) ?? (c.hub ? '#01411c' : '#4f7b5c'),
-      glyphText: c.hub ? '★' : '', displayPriority: c.hub ? 1000 : 250, data: { cityId: c.id },
+      title: c.name, subtitle: c.category ?? c.region, color: S.cityStyle?.(c) ?? (c.kind === 'landmark' ? '#1c7ed6' : c.hub ? '#01411c' : '#4f7b5c'),
+      glyphText: c.kind === 'landmark' ? categoryIcon(c.category) : c.hub ? '★' : '', displayPriority: c.kind === 'landmark' ? 100 : c.hub ? 1000 : 250, data: { cityId: c.id },
     }));
     this.networkItems = [...roads, ...cities];
     this.map.addItems(this.networkItems);
@@ -319,12 +348,22 @@ function bars(rows, unit = '', color) {
     <div class="track"><div class="fill" style="width:${(r.value / max * 100).toFixed(1)}%;${r.color || color ? `background:${r.color || color}` : ''}"></div></div>
     <span class="val">${fmt(r.value, r.digits ?? 1)}${unit}</span></div>`).join('')}</div>`;
 }
+const placeKind = c => esc(c.kind === 'landmark' ? `${categoryIcon(c.category)} ${c.category ?? 'Landmark'}` : c.region);
+function roadBetween(a, b) { return S.roadIndex.get(`${Math.min(a, b)},${Math.max(a, b)}`); }
 const kpi = (v, l) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`;
 function busy(btn, on) { if (btn) { btn.disabled = on; btn.dataset.label ??= btn.textContent; btn.textContent = on ? 'Working…' : btn.dataset.label; } }
+/** Exact name, else a unique prefix ("Badshahi Mosque" → "Badshahi Mosque, Lahore"), else a helpful error. */
 function resolveCity(name) {
-  const c = S.byName.get(String(name).trim().toLowerCase());
-  if (!c) throw new Error(`"${name}" is not in the city list — pick a suggestion or click the map.`);
-  return c;
+  const q = String(name).trim().toLowerCase();
+  if (!q) throw new Error('Type a place name or click one on the map.');
+  const exact = S.byName.get(q);
+  if (exact) return exact;
+  const starts = S.cities.filter(c => c.name.toLowerCase().startsWith(q));
+  if (starts.length === 1) return starts[0];
+  const matches = starts.length ? starts : S.cities.filter(c => c.name.toLowerCase().includes(q));
+  if (matches.length === 1) return matches[0];
+  if (matches.length > 1) throw new Error(`"${name}" matches ${matches.length} places: ${matches.slice(0, 5).map(c => c.name).join(' · ')}${matches.length > 5 ? ' …' : ''}. Pick one.`);
+  throw new Error(`"${name}" wasn't found. Try the Search tab (it handles typos), or click a place on the map.`);
 }
 
 /** Lets map clicks fill whichever city field was focused last. */
@@ -342,7 +381,7 @@ function bindPickers(ids) {
 
 // ───────────────────────────── tabs ─────────────────────────────
 const TABS = [
-  { id: 'route', ic: '🧭', label: 'Route', render: RouteTab },
+  { id: 'route', ic: '🧭', label: 'Routes', render: RouteTab },
   { id: 'tour', ic: '🚚', label: 'Tour', render: TourTab },
   { id: 'truck', ic: '📦', label: 'Truck', render: TruckTab },
   { id: 'network', ic: '🔌', label: 'Network', render: NetworkTab },
@@ -371,38 +410,91 @@ function openTab(id) {
   tab.render($('#content'));
 }
 
-// 🧭 Shortest route
+// 🧭 Routes: every sensible alternative, ranked, with the reason for each rank
 function RouteTab(el) {
-  el.innerHTML = `<h2>Shortest route</h2>
-    <p class="lead">Fastest road between two cities, solved three ways so you can compare them.</p>
+  el.innerHTML = `<h2>Routes</h2>
+    <p class="lead">All the sensible ways between two places, from any city or landmark. The shortest is marked, and every other route says why it's longer.</p>
     <div class="row">${cityInput('from', 'From', store.get('rf.from', 'Karachi'))}
       <button class="btn shrink" id="swap" title="Swap" style="margin-bottom:10px">⇅</button></div>
-    ${cityInput('to', 'To', store.get('rf.to', 'Islamabad'))}
-    <div class="actions"><button class="btn primary" id="go">Find route</button>
-      <button class="btn small" data-q="Karachi|Khunjerab Pass">Karachi → Khunjerab</button>
-      <button class="btn small" data-q="Gwadar|Peshawar">Gwadar → Peshawar</button>
-      <button class="btn small" data-q="Lahore|Quetta">Lahore → Quetta</button></div>
+    ${cityInput('to', 'To', store.get('rf.to', 'Lahore'))}
+    <div class="actions"><button class="btn primary" id="go">Find routes</button>
+      <button class="btn small" data-q="Islamabad|Gilgit">Islamabad → Gilgit</button>
+      <button class="btn small" data-q="Lahore|Peshawar">Lahore → Peshawar</button>
+      <button class="btn small" data-q="Karachi|Quetta">Karachi → Quetta</button></div>
     <div id="out"></div>`;
   bindPickers(['from', 'to']);
+
+  let current = null; // last response
+  const drawRoutes = selected => {
+    const alts = current.alternatives;
+    // Unselected routes first (thin, faded), the selected one last so it sits on top.
+    const order = alts.map((_, i) => i).filter(i => i !== selected).reverse().concat([selected]);
+    const lines = order.map(i => ({
+      ids: alts[i].path, color: ROUTE_COLORS[i % ROUTE_COLORS.length],
+      weight: i === selected ? 7 : 4, opacity: i === selected ? .98 : .6, dash: i === 0 || i === selected ? null : '8 7',
+      halo: i === selected, tooltip: `Route ${i + 1}: ${km(alts[i].km)}${i ? ` (+${km(alts[i].extraKm)})` : ' · shortest'}`,
+      onClick: () => select(i),
+    }));
+    const p = alts[0].path, a = S.cities[p[0]], b = S.cities[p[p.length - 1]];
+    const markers = [{ id: a.id, label: a.name, color: css('--good'), permanent: true }, { id: b.id, label: b.name, color: css('--bad'), permanent: true }];
+    const d = alts[selected].divergence;
+    if (d) markers.push({ id: d.splitAt, label: `splits at ${S.cities[d.splitAt].name}`, color: ROUTE_COLORS[selected], radius: 7, permanent: true },
+                        { id: d.rejoinAt, label: `rejoins at ${S.cities[d.rejoinAt].name}`, color: ROUTE_COLORS[selected], radius: 7, permanent: d.rejoinAt !== b.id });
+    return [lines, markers];
+  };
+  const itinerary = path => {
+    const legs = [];
+    for (let i = 0; i + 1 < path.length; i++) {
+      const r = roadBetween(path[i], path[i + 1]);
+      const last = legs[legs.length - 1];
+      // Merge consecutive legs on the same named road: "N-5: Multan → Sahiwal → Okara → Lahore".
+      if (last && last.road === (r?.highway ?? 'Road')) { last.to = path[i + 1]; last.km += r?.km ?? 0; last.via.push(path[i]); }
+      else legs.push({ from: path[i], to: path[i + 1], km: r?.km ?? 0, road: r?.highway ?? 'Road', via: [] });
+    }
+    return `<ul class="itinerary">${legs.map(l => `<li><span class="dot"></span><span>${esc(S.cities[l.from].name)} → ${esc(S.cities[l.to].name)}
+      <div class="hw">${esc(l.road)}${l.via.length ? ` · via ${l.via.map(v => esc(S.cities[v].name)).join(', ')}` : ''}</div></span><span class="num">${km(l.km)}</span></li>`).join('')}</ul>`;
+  };
+  const select = i => {
+    document.querySelectorAll('.route-card').forEach(c => c.classList.toggle('selected', +c.dataset.i === i));
+    const [lines, markers] = drawRoutes(i);
+    setOverlay(lines, markers, false);
+    $('#itin-title').textContent = i === 0 ? 'Turn-by-turn · shortest route' : `Turn-by-turn · route ${i + 1}`;
+    $('#itin').innerHTML = itinerary(current.alternatives[i].path);
+  };
+
   const run = async () => {
     const btn = $('#go'); busy(btn, true);
     try {
       const a = resolveCity($('#from').value), b = resolveCity($('#to').value);
+      $('#from').value = a.name; $('#to').value = b.name;
+      if (a.id === b.id) throw new Error('Pick two different places.');
       store.set('rf.from', a.name); store.set('rf.to', b.name);
-      const r = await api(`route?from=${encodeURIComponent(a.name)}&to=${encodeURIComponent(b.name)}`);
-      const total = r.legs.reduce((s, l) => s + l.km, 0);
+      const r = await api(`route?from=${encodeURIComponent(a.name)}&to=${encodeURIComponent(b.name)}&k=5`);
+      current = r;
+      const alts = r.alternatives, best = alts[0];
       const fastest = Math.min(...r.results.map(x => x.explored));
       $('#out').innerHTML = `
-        <div class="kpis">${kpi(km(total), 'road distance')}${kpi(km(r.straightLineKm), 'straight line')}${kpi(r.legs.length, 'road segments')}${kpi(`${fmt(total / 80, 1)} h`, 'at 80 km/h avg')}</div>
-        <h3>Algorithm comparison</h3>
+        <div class="kpis">${kpi(km(best.km), 'shortest route')}${kpi(km(r.straightLineKm), 'straight line')}${kpi(alts.length, alts.length === 1 ? 'route found' : 'routes found')}${kpi(`${fmt(best.km / 75, 1)} h`, '≈ at 75 km/h')}</div>
+        <h3>${alts.length === 1 ? 'Only one sensible route' : `${alts.length} routes, shortest first`}</h3>
+        <div class="route-cards">${alts.map((o, i) => `
+          <button class="route-card${i === 0 ? ' selected' : ''}" data-i="${i}" style="--c:${ROUTE_COLORS[i % ROUTE_COLORS.length]}">
+            <div class="rc-head"><span class="rc-rank">${i === 0 ? '★ Shortest' : `Route ${i + 1}`}</span>
+              <span class="rc-km">${km(o.km)}${i ? ` <span class="rc-extra">+${km(o.extraKm)}</span>` : ''}</span></div>
+            ${o.roads.filter(x => x !== 'City road').length ? `<div class="rc-roads">${o.roads.filter(x => x !== 'City road').slice(0, 6).map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
+            <div class="rc-why">${esc(o.explanation)}</div>
+          </button>`).join('')}</div>
+        <div class="note"><b>How the ranking works.</b> Yen's k-shortest-paths algorithm takes the shortest route (from Dijkstra), then blocks one of its roads at a time and searches again, which produces the next-best alternatives in order of length. It examined ${r.yen.candidates} candidate route${r.yen.candidates === 1 ? '' : 's'} using ${r.yen.dijkstraRuns} Dijkstra searches in ${fmt(r.yen.millis, 1)} ms. Routes that only differ by which landmark you pass inside a city are counted once.
+          <br><span class="muted">Shortest isn't always fastest: motorways (M-) are usually quicker per km than national highways or mountain roads.</span></div>
+        <h3 id="itin-title">Turn-by-turn · shortest route</h3><div id="itin"></div>
+        <details><summary class="algo">Shortest-path algorithm comparison (Dijkstra · A* · Bellman–Ford)</summary>
         <table><tr><th>Algorithm</th><th class="num">km</th><th class="num">Explored</th><th class="num">Time</th></tr>
         ${r.results.map(x => `<tr class="${x.explored === fastest ? 'best' : ''}"><td>${esc(x.algorithm)}<div class="algo">${esc(x.complexity)}</div></td>
           <td class="num">${fmt(x.costKm, 1)}</td><td class="num">${x.explored}</td><td class="num">${fmt(x.micros, 1)} µs</td></tr>`).join('')}</table>
-        <div class="note">All three agree on the distance. <b>A*</b> uses the great-circle (haversine) distance to the destination as a heuristic. Roads are never shorter than that, so it stays optimal while exploring fewer cities.</div>
-        <h3>Itinerary</h3>
-        <ul class="itinerary">${r.legs.map(l => `<li><span class="dot"></span><span>${esc(S.cities[l.from].name)} → ${esc(S.cities[l.to].name)}<div class="hw">${esc(l.highway ?? 'Road')}</div></span><span class="num">${km(l.km)}</span></li>`).join('')}</ul>
-        <p class="algo">LRU cache: ${r.cache.hits} hits / ${r.cache.misses} misses. Repeat queries skip the search entirely.</p>`;
-      setOverlay([{ ids: r.path }], [{ id: a.id, label: a.name, color: css('--good'), permanent: true }, { id: b.id, label: b.name, color: css('--bad'), permanent: true }]);
+        <p class="algo">All three find the same shortest distance. A* explores fewer places because it aims at the destination using the straight-line (haversine) distance, which no road can beat. LRU cache: ${r.cache.hits} hits / ${r.cache.misses} misses.</p></details>`;
+      $('#out').querySelector('.route-cards').onclick = e => { const c = e.target.closest('.route-card'); if (c) select(+c.dataset.i); };
+      const [lines, markers] = drawRoutes(0);
+      setOverlay(lines, markers, true);
+      $('#itin').innerHTML = itinerary(best.path);
     } catch (e) { $('#out').innerHTML = `<p class="error">${esc(e.message)}</p>`; }
     finally { busy(btn, false); }
   };
@@ -517,7 +609,7 @@ function NearestTab(el) {
     try {
       const r = await api(`nearest?lat=${lat}&lon=${lon}&k=3`);
       $('#out').innerHTML = `
-        <p>Closest city: <b>${esc(r.nearestCity.name)}</b> <span class="muted">(${km(r.nearestCityKm)} away, ${esc(r.nearestCity.region)})</span></p>
+        <p>Closest place: <b>${esc(r.nearestCity.name)}</b> <span class="muted">(${km(r.nearestCityKm)} away, ${esc(r.nearestCity.region)})</span></p>
         <table><tr><th>#</th><th>Hub</th><th class="num">Straight</th><th class="num">By road*</th></tr>
           ${r.depots.map((d, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${i + 1}</td><td>${esc(d.depot.name)}</td><td class="num">${km(d.straightKm)}</td><td class="num">${km(d.roadKmFromNearestCity)}</td></tr>`).join('')}</table>
         <p class="algo">* by road from ${esc(r.nearestCity.name)}. The k-d tree examined ${r.visited} of ${r.depotCount} hubs: it splits on alternating median longitude/latitude and skips any half that can't be closer.</p>`;
@@ -538,8 +630,8 @@ function NearestTab(el) {
 
 // 🔎 Search
 function SearchTab(el) {
-  el.innerHTML = `<h2>Search cities</h2><p class="lead">Prefix autocomplete, substring match and typo-tolerant suggestions.</p>
-    <input type="search" id="q" placeholder="Try: isl, abad, pehsawar, gilgt" style="width:100%" value="${esc(store.get('rf.q', 'abad'))}">
+  el.innerHTML = `<h2>Search places</h2><p class="lead">Cities and landmarks: prefix autocomplete, substring match and typo-tolerant suggestions.</p>
+    <input type="search" id="q" placeholder="Try: badshahi, fort, hospital, pehsawar, gilgt" style="width:100%" value="${esc(store.get('rf.q', 'fort'))}">
     <div id="out"></div>`;
   const hl = (name, i, n) => `${esc(name.slice(0, i))}<mark>${esc(name.slice(i, i + n))}</mark>${esc(name.slice(i + n))}`;
   const run = async () => {
@@ -549,8 +641,8 @@ function SearchTab(el) {
       const r = await api(`search?q=${encodeURIComponent(q)}`);
       const li = (c, html, right = '') => `<li data-id="${c.id}"><span>${html}</span><span class="muted">${right}</span></li>`;
       $('#out').innerHTML = `
-        <h3>Starts with <span class="algo">· trie, O(L + k)</span></h3><ul class="list">${r.prefix.map(c => li(c, hl(c.name, 0, q.length), esc(c.region))).join('') || '<li class="muted">none</li>'}</ul>
-        <h3>Contains <span class="algo">· KMP, O(n + m)</span></h3><ul class="list">${r.contains.map(x => li(x.city, hl(x.city.name, x.index, x.length), esc(x.city.region))).join('') || '<li class="muted">none</li>'}</ul>
+        <h3>Starts with <span class="algo">· trie, O(L + k)</span></h3><ul class="list">${r.prefix.map(c => li(c, hl(c.name, 0, q.length), placeKind(c))).join('') || '<li class="muted">none</li>'}</ul>
+        <h3>Contains <span class="algo">· KMP, O(n + m)</span></h3><ul class="list">${r.contains.map(x => li(x.city, hl(x.city.name, x.index, x.length), placeKind(x.city))).join('') || '<li class="muted">none</li>'}</ul>
         <h3>Did you mean? <span class="algo">· Levenshtein DP</span></h3><ul class="list">${r.fuzzy.map(x => li(x.city, esc(x.city.name), `${x.edits} edit${x.edits === 1 ? '' : 's'}`)).join('')}</ul>`;
       const all = [...new Set([...r.prefix.map(c => c.id), ...r.contains.map(x => x.city.id)])];
       setOverlay([], all.map(id => ({ id, label: S.cities[id].name, color: css('--route-2'), radius: 8 })), all.length > 0);
@@ -575,7 +667,7 @@ function OneWayTab(el) {
       const comp = new Map();
       r.components.forEach((c, i) => c.forEach(v => comp.set(v, i)));
       const colorOf = i => (r.components[i].length === 1 ? '#c92a2a' : palette[i % palette.length]);
-      S.cityStyle = c => colorOf(comp.get(c.id));
+      S.cityStyle = c => (comp.has(c.id) ? colorOf(comp.get(c.id)) : null);
       Engine.redrawNetwork();
       const lines = r.arcs.filter(a => comp.get(a.from) === comp.get(a.to)).map(a => ({ ids: [a.from, a.to], color: colorOf(comp.get(a.from)), weight: 3, halo: false }));
       setOverlay(lines, [], false);
@@ -645,10 +737,14 @@ function BenchTab(el) {
     const [cfg, map] = await Promise.all([api('config'), api('map')]);
     S.cfg = cfg; S.cities = map.cities; S.roads = map.roads;
     S.cities.forEach(c => S.byName.set(c.name.toLowerCase(), c));
+    S.roads.forEach(r => { r.local = r.highway === 'City road'; });
+    S.roadIndex = new Map(S.roads.map(r => [`${Math.min(r.from, r.to)},${Math.max(r.from, r.to)}`, r]));
     const dl = document.createElement('datalist'); dl.id = 'city-list';
-    dl.innerHTML = [...S.cities].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.name)}">${esc(c.region)}</option>`).join('');
+    dl.innerHTML = [...S.cities].sort((a, b) => a.name.localeCompare(b.name))
+      .map(c => `<option value="${esc(c.name)}">${esc(c.kind === 'landmark' ? `${categoryIcon(c.category)} ${c.category}` : c.region)}</option>`).join('');
     document.body.appendChild(dl);
-    $('#stats').textContent = `${S.cities.length} cities · ${S.roads.length} highway segments · ${S.cities.filter(c => c.hub).length} hubs · all algorithms hand-written in C#`;
+    const nCities = S.cities.filter(c => c.kind !== 'landmark').length;
+    $('#stats').textContent = `${nCities} cities · ${map.landmarkCount} landmarks · ${S.roads.filter(r => !r.local).length} highway segments · all algorithms hand-written in C#`;
 
     LeafletEngine.init();
     buildTabs();

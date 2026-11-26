@@ -23,15 +23,22 @@ public sealed class PlannerService
 {
     private readonly object _routeLock = new();
 
-    /// <summary>Builds the Pakistan map and planner once at startup.</summary>
+    /// <summary>Builds the Pakistan maps and planner once at startup.</summary>
     public PlannerService()
     {
-        Map = PakistanMap.Build();
+        Map = PakistanMap.Build(includeLandmarks: true);
+        Highways = PakistanMap.Build(includeLandmarks: false);
         Planner = new RoutePlanner(Map, cacheCapacity: 512);
     }
 
-    /// <summary>The road network.</summary>
+    /// <summary>Cities, landmarks, highways and city roads. Used for routing, search and tours.</summary>
     public CityMap Map { get; }
+
+    /// <summary>
+    /// Cities and highways only (same city ids as <see cref="Map"/>). Used for whole-network analysis
+    /// (MST, one-way audit, distance matrix) where in-city streets would only add noise.
+    /// </summary>
+    public CityMap Highways { get; }
 
     /// <summary>The planner façade.</summary>
     public RoutePlanner Planner { get; }

@@ -18,6 +18,7 @@ Notation: **V** = vertices, **E** = edges, **n** = number of items, **W** = knap
 | Dijkstra | `Algorithms/Graphs/ShortestPath.cs` | O((V + E) log V) | O(V) |
 | A\* | `Algorithms/Graphs/ShortestPath.cs` | O((V + E) log V) worst, far less in practice | O(V) |
 | Bellman–Ford | `Algorithms/Graphs/ShortestPath.cs` | O(V·E) | O(V) |
+| Yen's k shortest paths | `Algorithms/Graphs/KShortestPaths.cs` | O(K·V·(E + V log V)) | O(K·V + candidates) |
 | Floyd–Warshall | `Algorithms/Graphs/ShortestPath.cs` | Θ(V³) | Θ(V²) |
 | Kruskal MST | `Algorithms/Graphs/MinimumSpanningTree.cs` | O(E log E) | O(V + E) |
 | Prim MST | `Algorithms/Graphs/MinimumSpanningTree.cs` | O(E log V) | O(V) |
@@ -110,6 +111,21 @@ Because of this, the first time A\* extracts the target its path is optimal, and
 
 ### Bellman–Ford
 This relaxes **every** edge V−1 times, because a shortest simple path has at most V−1 edges. If a V-th pass still improves a distance, there is a negative cycle. The implementation stops early after a pass with no changes. Unlike Dijkstra it handles negative weights; the tests use them, and a test checks that a −6 cycle is detected.
+
+### Yen's k shortest loopless paths
+Used by the Routes tab to show **every sensible alternative** in order of length.
+1. P₁ = Dijkstra's shortest path.
+2. To find Pₖ, take each vertex `i` of Pₖ₋₁ as a **spur**. Keep the **root** `Pₖ₋₁[0..i]`, then:
+   - block the next edge of every already-found path that shares this root, which forces a deviation;
+   - block the root's other vertices, which keeps the path loop-free;
+   - run Dijkstra from the spur to the target, and offer `root + spur path` as a candidate.
+3. Candidates sit in a **min-heap**, and the cheapest becomes Pₖ. A hash set removes duplicates.
+
+Paths come out in non-decreasing cost order, so the first is provably the shortest and each later one is the next best. The cost is O(K·V·(E + V log V)), up to V Dijkstra runs per path. The implementation is a lazy `IEnumerable` (`yield return`), so the caller stops as soon as it has enough *distinct* routes.
+
+**Why one route is shorter (divergence analysis).** For each alternative, the **longest common prefix** and **longest common suffix** with the shortest route give the city where it splits off and the city where it rejoins. Everything outside that window is shared, so the detour alone accounts for the whole extra distance (a test checks this). The explanation compares the two detours: their km, the towns they pass and the roads they use.
+
+**Landmarks.** Inside a city, landmarks connect to each other and to the city centre. Highways only touch city centres, so any route between two cities passes through both centres. The problem therefore splits *exactly* into local leg + highway route + local leg, and Yen runs on the highway part. Without this, the "alternatives" would be hundreds of trivial "visit a different landmark first" variations.
 
 ### Floyd–Warshall
 This is dynamic programming over the set of allowed intermediate vertices:
