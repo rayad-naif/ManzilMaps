@@ -2,18 +2,18 @@
 
 ```
 ┌──────────────────────────────┐  ┌──────────────────────────────┐
-│ Browser (wwwroot/app.js)     │  │ RouteForge.Cli               │
+│ Browser (wwwroot/app.js)     │  │ ManzilMaps.Cli               │
 │ Leaflet / Google / Apple map │  │ Spectre.Console terminal UI  │
 └──────────────┬───────────────┘  └──────────────┬───────────────┘
                │ JSON over HTTP                  │
 ┌──────────────▼───────────────┐                 │
-│ RouteForge.Web (ASP.NET Core)│                 │
+│ ManzilMaps.Web (ASP.NET Core)│                 │
 │ Api.cs · PlannerService.cs   │                 │
 └──────────────┬───────────────┘                 │
                └──────────────┬──────────────────┘
                             │ uses
 ┌───────────────────────────▼─────────────────────────────────┐
-│ RouteForge.Core  (pure library, no UI, no external packages)│
+│ ManzilMaps.Core  (pure library, no UI, no external packages)│
 │                                                             │
 │  Domain/          CityMap  ·  RoutePlanner (façade)         │
 │     │ composes                                              │
@@ -24,7 +24,7 @@
 └─────────────────────────────────────────────────────────────┘
                             ▲
 ┌───────────────────────────┴─────────────────────────────────┐
-│ RouteForge.Tests (xUnit): checks against brute-force refs   │
+│ ManzilMaps.Tests (xUnit): checks against brute-force refs   │
 └─────────────────────────────────────────────────────────────┘
 ```
 

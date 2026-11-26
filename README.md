@@ -1,10 +1,10 @@
-# RouteForge 🚚🇵🇰
+# Manzil Maps (منزل) 🚚🇵🇰
 
 **A route planner for Pakistan, built as an ASP.NET Core (.NET 8) web app. Every data structure and algorithm in it is written from scratch.**
 
-> **In one word: _Navigator_.** It's a small Google Maps "brain" for Pakistan. You pick cities and it finds the shortest road, plans a delivery tour through many stops, packs the truck, and analyses the highway network.
+> **Manzil (منزل) means "destination" in Urdu. In one word: _Navigator_.** It's a small Google Maps "brain" for Pakistan. You pick cities and it finds the shortest road, plans a delivery tour through many stops, packs the truck, and analyses the highway network.
 
-RouteForge models 64 Pakistani cities, border crossings and mountain towns, linked by 83 motorway and highway segments (M-1 … M-16, N-5, N-25, N-35 KKH, N-55 Indus Highway, …). It answers the questions a courier or logistics company asks every day:
+Manzil Maps models 64 Pakistani cities, border crossings and mountain towns, linked by 83 motorway and highway segments (M-1 … M-16, N-5, N-25, N-35 KKH, N-55 Indus Highway, …). It answers the questions a courier or logistics company asks every day:
 
 - How do I get from Karachi to Gilgit?
 - In what order should a truck from Lahore visit 8 Punjab cities?
@@ -20,18 +20,18 @@ Every answer comes from an algorithm in this repository: priority queues, union-
 You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). It runs on Windows, macOS and Linux.
 
 ```bash
-git clone <this-repo-url> RouteForge
-cd RouteForge
-dotnet run --project src/RouteForge.Web -c Release
+git clone https://github.com/rayad-naif/MazilMaps.git ManzilMaps
+cd ManzilMaps
+dotnet run --project src/ManzilMaps.Web -c Release
 ```
 
 Then open **http://localhost:5000**.
 
 | Command | What it does |
 |---|---|
-| `dotnet run --project src/RouteForge.Web -c Release` | Web app on http://localhost:5000 |
-| `dotnet run --project src/RouteForge.Cli -c Release` | Terminal version (generated city) |
-| `dotnet run --project src/RouteForge.Cli -c Release -- --demo` | Terminal: runs every feature with no prompts |
+| `dotnet run --project src/ManzilMaps.Web -c Release` | Web app on http://localhost:5000 |
+| `dotnet run --project src/ManzilMaps.Cli -c Release` | Terminal version (generated city) |
+| `dotnet run --project src/ManzilMaps.Cli -c Release -- --demo` | Terminal: runs every feature with no prompts |
 | `dotnet test` | Runs the 97 tests (unit tests + web API integration tests) |
 
 ---
@@ -55,7 +55,7 @@ Google and Apple only allow their maps through their official SDKs with your own
 ```bash
 export Maps__GoogleMapsApiKey="AIza..."          # Google Cloud Console → Maps JavaScript API
 export Maps__AppleMapKitToken="eyJhbGciOi..."    # Apple Developer → Keys → MapKit JS (a JWT)
-dotnet run --project src/RouteForge.Web -c Release
+dotnet run --project src/ManzilMaps.Web -c Release
 ```
 
 These keys are sent to the browser, as both providers require. Restrict them to your domain or `localhost` in the provider's console.
@@ -99,16 +99,16 @@ City coordinates are real (WGS-84, accurate to about 1 km). Road lengths are **a
 | 📊 Distance matrix | Every-pair distances | **Floyd–Warshall** DP + path reconstruction |
 | ⏱ Sorting benchmark | Compare sorts on different inputs | **Merge sort**, **introsort** (3-way quick + heap fallback), **heap sort**, binary search |
 
-The `System.Collections.Generic` types (`List`, `Dictionary`, `Stack`) are only used as plain containers. All of the algorithmic structures (heaps, priority queues, union-find, trie, LRU list, k-d tree, graph) are written from scratch in `RouteForge.Core/DataStructures`.
+The `System.Collections.Generic` types (`List`, `Dictionary`, `Stack`) are only used as plain containers. All of the algorithmic structures (heaps, priority queues, union-find, trie, LRU list, k-d tree, graph) are written from scratch in `ManzilMaps.Core/DataStructures`.
 
 ---
 
 ## Project layout
 
 ```
-RouteForge.sln
+ManzilMaps.sln
 ├── src/
-│   ├── RouteForge.Core/            ← class library: all DSA, no UI dependencies
+│   ├── ManzilMaps.Core/            ← class library: all DSA, no UI dependencies
 │   │   ├── DataStructures/         MinHeap, IndexedMinPriorityQueue, DisjointSet, Trie,
 │   │   │                           LruCache, KdTree, WeightedGraph
 │   │   ├── Algorithms/
@@ -118,12 +118,12 @@ RouteForge.sln
 │   │   │   ├── Sorting/            MergeSort, QuickSort, HeapSort, InsertionSort, BinarySearch
 │   │   │   └── Strings/            Levenshtein, KMP
 │   │   └── Domain/                 CityMap, PakistanMap (dataset), RoutePlanner (façade), Geo (haversine)
-│   ├── RouteForge.Web/             ← ASP.NET Core minimal API + Leaflet single-page app
+│   ├── ManzilMaps.Web/             ← ASP.NET Core minimal API + Leaflet single-page app
 │   │   ├── Api.cs                  /api/* endpoints (route, tour, knapsack, mst, nearest, …)
 │   │   ├── PlannerService.cs       singleton owning the Pakistan map + thread-safe route cache
 │   │   └── wwwroot/                index.html, app.js, app.css, lib/ (vendored Leaflet, GoogleMutant)
-│   └── RouteForge.Cli/             ← Spectre.Console terminal front-end
-└── tests/RouteForge.Tests/         ← xUnit: 97 tests (unit + WebApplicationFactory integration)
+│   └── ManzilMaps.Cli/             ← Spectre.Console terminal front-end
+└── tests/ManzilMaps.Tests/         ← xUnit: 97 tests (unit + WebApplicationFactory integration)
 ```
 
 More detail:
@@ -162,7 +162,7 @@ dotnet test
 
 ## Code quality
 
-- **Documentation is enforced.** `RouteForge.Core` builds with `GenerateDocumentationFile` and `TreatWarningsAsErrors`, so a public member without XML docs fails the build.
+- **Documentation is enforced.** `ManzilMaps.Core` builds with `GenerateDocumentationFile` and `TreatWarningsAsErrors`, so a public member without XML docs fails the build.
 - **Nullable reference types** are on everywhere.
 - **No recursion in the deep paths.** DFS and Tarjan are iterative, so large graphs can't overflow the stack.
 - **Deterministic.** The city generator is seeded, so every run and every test is reproducible.

@@ -33,7 +33,7 @@ Notation: **V** = vertices, **E** = edges, **n** = number of items, **W** = knap
 | Levenshtein distance | `Algorithms/Strings/StringAlgorithms.cs` | O(L₁·L₂) | O(min(L₁, L₂)) |
 | KMP substring search | `Algorithms/Strings/StringAlgorithms.cs` | O(n + m) | O(m) |
 | Haversine distance | `Domain/CityMap.cs` (`Geo`) | O(1) | O(1) |
-| Bresenham line | `RouteForge.Cli/MapRenderer.cs` | O(max(Δx, Δy)) | O(1) |
+| Bresenham line | `ManzilMaps.Cli/MapRenderer.cs` | O(max(Δx, Δy)) | O(1) |
 
 ---
 
@@ -102,7 +102,7 @@ while PQ not empty:
 **Correctness:** weights are non-negative, so no path through an unsettled vertex can be shorter than the current minimum (the greedy-choice property). **Early exit:** the search stops as soon as the target is extracted. Paths are rebuilt by following `prev[]` backwards.
 
 ### A\*
-A\* is Dijkstra with the priority set to `f(v) = g(v) + h(v)`, where `h` estimates the distance left. RouteForge uses the **straight-line distance**, which is:
+A\* is Dijkstra with the priority set to `f(v) = g(v) + h(v)`, where `h` estimates the distance left. Manzil Maps uses the **straight-line distance**, which is:
 - **admissible:** a road is never shorter than the straight line. The city generator makes every road at least as long as the straight line between its ends (a detour factor of 1.0–1.35×), and a test checks this.
 - **consistent:** by the triangle inequality, `h(u) ≤ w(u,v) + h(v)`.
 

@@ -17,10 +17,10 @@ jobs:
           dotnet-version: 8.0.x
       - run: dotnet build -c Release
       - run: dotnet test -c Release --no-build --verbosity normal
-      - run: dotnet run --project src/RouteForge.Cli -c Release --no-build -- --demo
+      - run: dotnet run --project src/ManzilMaps.Cli -c Release --no-build -- --demo
       - name: Smoke-test the web app
         if: runner.os == 'Linux'
         run: |
-          dotnet run --project src/RouteForge.Web -c Release --no-build --urls http://localhost:5000 &
+          dotnet run --project src/ManzilMaps.Web -c Release --no-build --urls http://localhost:5000 &
           for i in $(seq 1 30); do curl -sf http://localhost:5000/api/config && break; sleep 1; done
           curl -sf "http://localhost:5000/api/route?from=Karachi&to=Lahore" > /dev/null
