@@ -20,7 +20,7 @@ Every answer comes from an algorithm in this repository: priority queues, union-
 You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). It runs on Windows, macOS and Linux.
 
 ```bash
-git clone https://github.com/rayad-naif/MazilMaps.git ManzilMaps
+git clone https://github.com/rayad-naif/ManzilMaps.git ManzilMaps
 cd ManzilMaps
 dotnet run --project src/ManzilMaps.Web -c Release
 ```
