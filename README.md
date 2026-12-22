@@ -132,6 +132,7 @@ ManzilMaps.sln
 ```
 
 More detail:
+- **[docs/DEVELOPER-GUIDE.md](docs/DEVELOPER-GUIDE.md)**: the one-stop guide — tech stack, features, and a full map of every DSA concept to where it's used and why (written for presenting the project)
 - **[docs/ALGORITHMS.md](docs/ALGORITHMS.md)**: how each algorithm works, its recurrence or invariant, and its time/space complexity
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**: the design decisions and how the layers fit together
 
