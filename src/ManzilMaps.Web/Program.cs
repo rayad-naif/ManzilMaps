@@ -7,6 +7,10 @@ using ManzilMaps.Web;
 // Leaflet. Map tiles are fetched by the browser from the chosen provider; everything else runs locally.
 
 var builder = WebApplication.CreateBuilder(args);
+// Cloud hosts (Render, Railway, …) tell the app which port to bind via $PORT; locally this is unset
+// and the app keeps its default http://localhost:5000.
+if (Environment.GetEnvironmentVariable("PORT") is { Length: > 0 } port)
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 builder.Services.AddSingleton<PlannerService>();
 builder.Services.Configure<MapsOptions>(builder.Configuration.GetSection("Maps"));
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.NumberHandling =
